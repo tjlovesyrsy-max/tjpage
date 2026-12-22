@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaveMore | 인터넷 · IPTV 통신사별 상세 요금 비교</title>
+  <meta name="description" content="SK브로드밴드, KT, LG U+, KT 스카이라이프 인터넷 및 IPTV 요금·사은품·공유기·셋톱박스 임대료 비교 계산기.">
+  <style>
+    :root {
+      --primary: #6D28D9;
+      --primary-dark: #5B21B6;
+      --primary-light: #8B5CF6;
+      --primary-soft: #F5F3FF;
+      --primary-border: #DDD6FE;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --muted: #6B7280;
+      --bg: #FFFFFF;
+      --bg-subtle: #F9FAFB;
+      --border: #E5E7EB;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.05);
+      --shadow-md: 0 10px 28px rgba(109, 40, 217, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg-subtle);
+      line-height: 1.6;
+      padding-bottom: 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .brand .accent { color: var(--primary); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .nav-links a:hover, .nav-links a.is-active { color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #FFFFFF; box-shadow: 0 6px 16px rgba(109, 40, 217, 0.22); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #FFFFFF; color: var(--primary); border-color: var(--primary-border); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+    .btn-lg { padding: 14px 22px; font-size: 15.5px; border-radius: 12px; }
+    .btn-white { background: #FFFFFF; color: var(--primary-dark); }
+    .btn-white:hover { background: #F5F3FF; }
+    .btn.is-disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Page Hero */
+    .page-hero {
+      background: linear-gradient(180deg, #FAF8FF 0%, #FFFFFF 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 42px 0 34px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .page-hero h1 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .page-hero p {
+      color: var(--ink-secondary);
+      font-size: 15.5px;
+      max-width: 720px;
+    }
+
+    /* Carrier Tabs */
+    .carrier-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 28px 0 22px;
+    }
+    .carrier-tab {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .carrier-tab:hover { border-color: var(--primary-light); transform: translateY(-1px); }
+    .carrier-tab strong { display: block; font-size: 15px; color: var(--ink); }
+    .carrier-tab span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .carrier-tab.is-active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: var(--shadow-sm);
+    }
+    .carrier-tab.is-active strong { color: var(--primary-dark); }
+
+    /* Configurator Layout */
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .lock-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary-soft);
+      border: 1.5px dashed var(--primary-light);
+      color: var(--primary-dark);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .lock-banner.is-hidden { display: none; }
+
+    .config-steps {
+      transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+    .config-steps.is-locked {
+      opacity: 0.48;
+      filter: grayscale(0.25);
+    }
+
+    .step-block { margin-bottom: 24px; }
+    .step-block:last-child { margin-bottom: 0; }
+    .step-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .step-title small { font-weight: 500; color: var(--muted); font-size: 12px; }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .choice-btn {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .choice-btn:disabled {
+      background: #F3F4F6;
+      border-color: #E5E7EB;
+      cursor: not-allowed;
+    }
+    .choice-btn strong { display: block; font-size: 14.5px; color: var(--ink); }
+    .choice-btn span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .choice-btn.is-active:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .choice-btn.is-active:not(:disabled) strong { color: var(--primary-dark); }
+
+    .option-selects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+    .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 13.5px;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+    }
+    .field select:disabled {
+      background: #F3F4F6;
+      color: #9CA3AF;
+      cursor: not-allowed;
+    }
+    .field-hint { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+
+    /* Summary Card */
+    .summary-card {
+      position: sticky;
+      top: 86px;
+      background: linear-gradient(160deg, #4C1D95 0%, #6D28D9 65%, #7C3AED 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .summary-carrier {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .summary-price {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 4px 0 16px;
+    }
+    .summary-price small { font-size: 15px; font-weight: 600; opacity: 0.85; }
+    .summary-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+    .summary-row { display: flex; justify-content: space-between; gap: 10px; }
+    .summary-row span { opacity: 0.85; }
+    .summary-row strong { text-align: right; font-weight: 800; }
+    .summary-install {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .summary-note {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+    .cta-toast {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .cta-toast.is-visible { display: block; }
+
+    /* Comparison Table */
+    .section { margin-top: 42px; }
+    .section h2 { font-size: 22px; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .section p.sub { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td {
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid #F3F4F6;
+      font-size: 13.5px;
+    }
+    th {
+      background: #FAF8FF;
+      color: var(--ink-secondary);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr.is-selected { background: #F5F3FF; }
+    tr.is-selected td:first-child { color: var(--primary-dark); font-weight: 800; }
+
+    .badge-soft {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .disclaimer-box {
+      margin-top: 22px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 56px;
+      background: #111827;
+      color: #D1D5DB;
+      padding: 32px 0;
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-nav a:hover { color: #FFFFFF; }
+
+    @media (max-width: 900px) {
+      .config-grid { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
+      .carrier-tabs { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .choice-grid,
+      .option-selects { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="SaveMore 홈">
+        <span class="brand-mark">S</span>
+        <span>Save<span class="accent">More</span></span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="index.html">홈</a>
+        <a href="internet.html" class="is-active">인터넷·IPTV</a>
+        <a href="reviews.html">고객 후기</a>
+        <a href="index.html#consult">상담신청</a>
+      </nav>
+      <a href="index.html#consult" class="btn btn-primary btn-sm">상담신청</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">통신사별 인터넷 · IPTV 요금 시뮬레이터</span>
+      <h1>인터넷 · IPTV 상세 요금 &amp; 사은품 비교</h1>
+      <p>원하시는 통신사를 먼저 선택하시면 SK브로드밴드, KT, LG U+, KT 스카이라이프의 속도별 기본요금과 IPTV 결합 요금, 공유기·셋톱박스 임대료, 사은품 범위를 직접 조합해 보실 수 있습니다.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Carrier Tabs (none pre-selected on load) -->
+    <div class="carrier-tabs" role="tablist" aria-label="통신사 선택">
+      <button type="button" class="carrier-tab" data-carrier="sk" role="tab" aria-selected="false">
+        <strong>SK브로드밴드</strong>
+        <span>최대 52만 원+ · 가성비 TV</span>
+      </button>
+      <button type="button" class="carrier-tab" data-carrier="kt" role="tab" aria-selected="false">
+        <strong>KT</strong>
+        <span>최대 45만 원+ · 최다 236ch</span>
+      </button>
+      <button type="button" class="carrier-tab" data-carrier="lg" role="tab" aria-selected="false">
+        <strong>LG U+</strong>
+        <span>최대 47만 원+ · 단독 혜택 강점</span>
+      </button>
+      <button type="button" class="carrier-tab" data-carrier="skylife" role="tab" aria-selected="false">
+        <strong>KT 스카이라이프</strong>
+        <span>알뜰 인터넷 · KT망 사용</span>
+      </button>
+    </div>
+
+    <!-- Configurator -->
+    <div class="config-grid">
+      <div class="card">
+        <div class="lock-banner" id="lockBanner" role="status">
+          <span>먼저 위에서 원하시는 통신사를 선택해 주세요.</span>
+        </div>
+
+        <div class="config-steps is-locked" id="configSteps" aria-disabled="true">
+          <div class="step-block">
+            <div class="step-title">
+              <span>1. 인터넷 속도 선택</span>
+              <small>3년 약정 기준</small>
+            </div>
+            <div class="choice-grid" id="speedChoices">
+              <button type="button" class="choice-btn" data-speed="100" disabled aria-disabled="true">
+                <strong>100M</strong>
+                <span>1~2인 가구 · 웹·OTT</span>
+              </button>
+              <button type="button" class="choice-btn is-active" data-speed="500" disabled aria-disabled="true">
+                <strong>500M</strong>
+                <span>가족 표준 · 가장 인기</span>
+              </button>
+              <button type="button" class="choice-btn" data-speed="1000" disabled aria-disabled="true">
+                <strong>1G</strong>
+                <span>대용량 업로드 · 고사양</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-title">
+              <span>2. IPTV 결합 조합</span>
+              <small id="iptvTierNote">채널 수는 통신사 안내 기준</small>
+            </div>
+            <div class="choice-grid" id="iptvChoices">
+              <button type="button" class="choice-btn" data-iptv="none" disabled aria-disabled="true">
+                <strong>미포함</strong>
+                <span>인터넷 단독 가입</span>
+              </button>
+              <button type="button" class="choice-btn is-active" data-iptv="basic" disabled aria-disabled="true">
+                <strong>베이직</strong>
+                <span id="basicSubLabel">인기 기본형</span>
+              </button>
+              <button type="button" class="choice-btn" data-iptv="premium" disabled aria-disabled="true">
+                <strong>프리미엄</strong>
+                <span id="premiumSubLabel">최다 채널형</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-title">
+              <span>3. 장비 옵션 (공유기 · 셋톱박스)</span>
+              <small>월 임대료 합산</small>
+            </div>
+            <div class="option-selects">
+              <div class="field">
+                <label for="routerSelect">Wi-Fi 공유기 옵션</label>
+                <select id="routerSelect" disabled aria-disabled="true">
+                  <option value="">통신사를 먼저 선택하세요</option>
+                </select>
+                <div class="field-hint" id="routerHint">개인 공유기가 있다면 임대하지 않아도 됩니다.</div>
+              </div>
+              <div class="field">
+                <label for="settopSelect">셋톱박스 옵션</label>
+                <select id="settopSelect" disabled aria-disabled="true">
+                  <option value="">통신사를 먼저 선택하세요</option>
+                </select>
+                <div class="field-hint" id="settopHint">IPTV 미포함 시 자동 비활성화됩니다.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-block" style="background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;">
+            <strong style="font-size: 13.5px; display: block; margin-bottom: 4px;" id="carrierTipTitle">통신사 특징 요약</strong>
+            <p style="font-size: 13px; color: var(--ink-secondary);" id="carrierTipDesc">상단에서 통신사를 선택하면 요금·채널·장비 옵션과 함께 핵심 장점이 표시됩니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Summary -->
+      <aside class="summary-card" aria-live="polite">
+        <span class="summary-carrier" id="sumCarrier">통신사 미선택</span>
+        <div style="font-size: 13px; opacity: 0.85;">예상 월 납부 총액 (장비 임대료 포함)</div>
+        <div class="summary-price" id="sumMonthly">-<small> 원/월</small></div>
+
+        <div class="summary-rows">
+          <div class="summary-row">
+            <span>선택 구성</span>
+            <strong id="sumPlan">먼저 통신사를 선택해 주세요</strong>
+          </div>
+          <div class="summary-row">
+            <span>기본 요금</span>
+            <strong id="sumBaseFee">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>Wi-Fi 공유기</span>
+            <strong id="sumRouterFee">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>셋톱박스</span>
+            <strong id="sumSettopFee">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>예상 현금 사은품</span>
+            <strong id="sumGift">-</strong>
+          </div>
+          <div class="summary-row">
+            <span>3년 체감 총비용</span>
+            <strong id="sum3Year">-</strong>
+          </div>
+        </div>
+
+        <div class="summary-install" id="sumInstall">
+          통신사를 선택하시면 예상 설치비와 결합 조건이 표시됩니다.
+        </div>
+
+        <a href="index.html#consult" class="btn btn-white btn-lg is-disabled" id="sendToConsultBtn" aria-disabled="true" style="width: 100%;">
+          이 조건으로 상담 신청하기 →
+        </a>
+        <div class="cta-toast" id="ctaToast" role="alert">먼저 위에서 원하시는 통신사를 선택해 주세요.</div>
+        <p class="summary-note">3년 체감 총비용 = (예상 월 요금 × 36개월) − 표기 사은품 하한 기준. 실제 청구액 및 지원금은 상담 시점에 확정됩니다.</p>
+      </aside>
+    </div>
+
+    <!-- Full Comparison Table -->
+    <section class="section">
+      <h2>4개 통신사 한눈에 비교표 (3년 약정 기준)</h2>
+      <p class="sub">현재 선택하신 통신사 행이 보라색으로 강조됩니다. 정책 및 가입 시점에 따라 금액과 혜택은 변동될 수 있습니다.</p>
+
+      <div class="table-wrap">
+        <table id="compareTable">
+          <thead>
+            <tr>
+              <th>통신사</th>
+              <th>인터넷 단독<br>(100M / 500M / 1G)</th>
+              <th>단독 사은품</th>
+              <th>인터넷+베이직 TV<br>(100M / 500M / 1G)</th>
+              <th>베이직 채널</th>
+              <th>TV결합 사은품</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>요금 및 설치 안내</strong><br>
+        본 페이지의 월 요금, 채널 수, 공유기·셋톱박스 임대료, 설치비 및 사은품 범위는 3년 약정·부가세(VAT) 포함 기준의 참고 안내 수치입니다. KT 스카이라이프의 경우 제휴 단독 할인 및 요금할인형(사은품 미수령) 등 선택지, 200M 속도 상품에 따라 실제 금액이 달라질 수 있으며, 평일 저녁(18시 이후)·주말 설치 시 할증 설치비가 부과됩니다.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#FFFFFF; font-size:16px;">SaveMore</strong>
+        <p style="color:#9CA3AF; margin-top:6px;">인터넷 · IPTV · 정수기 올인원 결합 절약 센터</p>
+      </div>
+      <div class="footer-nav">
+        <a href="index.html">홈</a>
+        <a href="internet.html">인터넷·IPTV 비교</a>
+        <a href="reviews.html">고객 후기·관리</a>
+        <a href="index.html#consult">상담 신청</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var CARRIERS = {
+        sk: {
+          name: "SK브로드밴드",
+          solo: { "100": 22000, "500": 33000, "1000": 38500 },
+          soloGift: { "100": 110000, "500": 170000, "1000": 170000 },
+          tv: {
+            basic: {
+              label: "B tv 이코노미 (181ch)",
+              short: "이코노미 · 181ch",
+              prices: { "100": 34100, "500": 41800, "1000": 47300 }
+            },
+            premium: {
+              label: "B tv All (253ch)",
+              short: "All · 253ch",
+              prices: { "100": 40700, "500": 48400, "1000": 53900 }
+            }
+          },
+          tvGift: { "100": 400000, "500": 430000, "1000": 520000 },
+          basicChannels: "181채널",
+          routers: [
+            { id: "none", label: "임대 안 함 (개인 보유 · 0원)", fee: function () { return 0; } },
+            { id: "basic", label: "기본 와이파이 공유기 (+1,100원)", fee: function () { return 1100; } },
+            { id: "extender", label: "와이파이 증폭기 포함 (+1,650원)", fee: function () { return 1650; } }
+          ],
+          settops: [
+            { id: "smart3", label: "스마트3 / 미니 (월 4,400원)", fee: 4400 },
+            { id: "nugu", label: "AI NUGU / 애플TV (월 6,600원)", fee: 6600 },
+            { id: "soundmax", label: "사운드 맥스 (월 8,800원)", fee: 8800 }
+          ],
+          installText: "설치비 참고 (인터넷+TV 1대): 평일 56,100원 / 주말·야간 70,125원",
+          tip: "100M+B tv 이코노미 결합 기준 월 34,100원으로 통신 3사 중 기본 진입 가격이 낮은 편이며, 1G 결합 시 최대 52만 원 + @ 사은품 범위로 안내됩니다."
+        },
+        kt: {
+          name: "KT",
+          solo: { "100": 22000, "500": 33000, "1000": 38500 },
+          soloGift: { "100": 90000, "500": 140000, "1000": 140000 },
+          tv: {
+            basic: {
+              label: "TV 베이직 (236ch)",
+              short: "베이직 · 236ch",
+              prices: { "100": 38500, "500": 44000, "1000": 49500 }
+            },
+            premium: {
+              label: "모든G TV (250ch)",
+              short: "모든G · 250ch",
+              prices: { "100": 44000, "500": 49500, "1000": 55000 }
+            }
+          },
+          tvGift: { "100": 370000, "500": 450000, "1000": 450000 },
+          basicChannels: "236채널",
+          routers: [
+            { id: "none", label: "임대 안 함 (개인 보유 · 0원)", fee: function () { return 0; } },
+            { id: "basic", label: "GIGA WIFI 기본/홈AX (1G 무료 · 100/500M 1,100원)", fee: function (sp) { return sp === "1000" ? 0 : 1100; } },
+            { id: "premium", label: "GIGA WIFI 프리미엄 (+4,400원)", fee: function () { return 4400; } }
+          ],
+          settops: [
+            { id: "genieA", label: "기가지니A (월 3,300원)", fee: 3300 },
+            { id: "genie3", label: "기가지니3 (월 4,400원)", fee: 4400 },
+            { id: "soundbar", label: "올인원 사운드바 (월 8,800원)", fee: 8800 }
+          ],
+          installText: "설치비 참고 (인터넷+TV 1대): 평일 56,200원 / 주말·야간 71,250원 (단독 평일 36,000원)",
+          tip: "기본 IPTV(베이직)만으로 236채널을 제공해 통신 3사 중 채널 수가 가장 많고, 1G 인터넷 이용 시 기본형 Wi-Fi 공유기 임대료가 무료입니다."
+        },
+        lg: {
+          name: "LG U+",
+          solo: { "100": 22000, "500": 33000, "1000": 38500 },
+          soloGift: { "100": 200000, "500": 230000, "1000": 230000 },
+          tv: {
+            basic: {
+              label: "U+tv 실속형 (219ch)",
+              short: "실속형 · 219ch",
+              prices: { "100": 39600, "500": 45100, "1000": 50600 }
+            },
+            premium: {
+              label: "U+tv 프리미엄 (258ch)",
+              short: "프리미엄 · 258ch",
+              prices: { "100": 42900, "500": 48400, "1000": 53900 }
+            }
+          },
+          tvGift: { "100": 400000, "500": 470000, "1000": 470000 },
+          basicChannels: "219채널",
+          routers: [
+            { id: "included", label: "기본 제공 와이파이6 (0원)", fee: function () { return 0; } },
+            { id: "extra", label: "공유기 1대 추가 (+2,200원)", fee: function () { return 2200; } }
+          ],
+          settops: [
+            { id: "uhd4", label: "U+tv UHD4 (월 4,400원)", fee: 4400 },
+            { id: "soundblack", label: "사운드바 블랙 (월 6,600원)", fee: 6600 }
+          ],
+          installText: "설치비 참고 (인터넷+TV 1대): 평일 56,100원 / 주말·야간 70,125원",
+          tip: "인터넷 단독 가입 시에도 최대 23만 원 + @ 사은품과 와이파이 공유기 기본 제공 혜택이 강점입니다. 500M+실속형 결합 사은품은 47만 원 + @ 기준입니다."
+        },
+        skylife: {
+          name: "KT 스카이라이프",
+          solo: { "100": 24200, "500": 30800, "1000": 36300 },
+          soloGift: { "100": 100000, "500": 140000, "1000": 150000 },
+          tv: {
+            basic: {
+              label: "ipit TV 베이직 (194ch)",
+              short: "ipit 베이직 · 194ch",
+              prices: { "100": 30800, "500": 37400, "1000": 42900 }
+            },
+            premium: {
+              label: "ipit TV 플러스 (209ch)",
+              short: "ipit 플러스 · 209ch",
+              prices: { "100": 31900, "500": 38500, "1000": 44000 }
+            }
+          },
+          tvGift: { "100": 350000, "500": 420000, "1000": 480000 },
+          basicChannels: "194채널",
+          routers: [
+            { id: "none", label: "임대 안 함 / 500M 이상 무료 (0원)", fee: function () { return 0; } },
+            { id: "basic", label: "100M 공유기 임대 시 (+1,100원)", fee: function (sp) { return sp === "100" ? 1100 : 0; } }
+          ],
+          settops: [
+            { id: "genieA", label: "지니TV 셋톱박스 A (월 3,300원)", fee: 3300 }
+          ],
+          installText: "설치비 참고 (결합 기준): 평일/주말 48,500원",
+          tip: "KT 망을 그대로 사용하는 알뜰 인터넷 상품으로 월 요금 부담이 낮습니다. 사은품형 외에 월 요금을 더 낮추는 요금할인형과 200M 속도도 선택할 수 있습니다."
+        }
+      };
+
+      var state = {
+        carrier: null,
+        speed: "500",
+        iptv: "basic",
+        routerId: "none",
+        settopId: "smart3"
+      };
+
+      var toastTimer = null;
+
+      function formatWon(n) {
+        return Number(n || 0).toLocaleString("ko-KR");
+      }
+
+      function speedLabel(sp) {
+        return sp === "1000" ? "1G" : sp + "M";
+      }
+
+      function showCtaToast(msg) {
+        var el = document.getElementById("ctaToast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("is-visible");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("is-visible");
+        }, 3000);
+      }
+
+      function setStepsLocked(locked) {
+        var steps = document.getElementById("configSteps");
+        var banner = document.getElementById("lockBanner");
+        if (steps) {
+          steps.classList.toggle("is-locked", locked);
+          steps.setAttribute("aria-disabled", locked ? "true" : "false");
+        }
+        if (banner) {
+          banner.classList.toggle("is-hidden", !locked);
+        }
+        document.querySelectorAll("#speedChoices .choice-btn, #iptvChoices .choice-btn").forEach(function (btn) {
+          btn.disabled = locked;
+          btn.setAttribute("aria-disabled", locked ? "true" : "false");
+        });
+        var routerSelect = document.getElementById("routerSelect");
+        var settopSelect = document.getElementById("settopSelect");
+        if (routerSelect) {
+          routerSelect.disabled = locked;
+          routerSelect.setAttribute("aria-disabled", locked ? "true" : "false");
+        }
+        if (settopSelect) {
+          var tvDisabled = locked || state.iptv === "none";
+          settopSelect.disabled = tvDisabled;
+          settopSelect.setAttribute("aria-disabled", tvDisabled ? "true" : "false");
+        }
+      }
+
+      function syncOptionDropdowns() {
+        var routerSelect = document.getElementById("routerSelect");
+        var settopSelect = document.getElementById("settopSelect");
+        var settopHint = document.getElementById("settopHint");
+
+        if (!state.carrier || !CARRIERS[state.carrier]) {
+          routerSelect.innerHTML = '<option value="">통신사를 먼저 선택하세요</option>';
+          settopSelect.innerHTML = '<option value="">통신사를 먼저 선택하세요</option>';
+          settopHint.textContent = "통신사를 선택하면 셋톱박스 옵션이 활성화됩니다.";
+          setStepsLocked(true);
+          return;
+        }
+
+        var c = CARRIERS[state.carrier];
+        routerSelect.innerHTML = c.routers.map(function (r) {
+          return '<option value="' + r.id + '">' + r.label + '</option>';
+        }).join("");
+        if (!c.routers.some(function (r) { return r.id === state.routerId; })) {
+          state.routerId = c.routers[0].id;
+        }
+        routerSelect.value = state.routerId;
+
+        settopSelect.innerHTML = c.settops.map(function (s) {
+          return '<option value="' + s.id + '">' + s.label + '</option>';
+        }).join("");
+        if (!c.settops.some(function (s) { return s.id === state.settopId; })) {
+          state.settopId = c.settops[0].id;
+        }
+        settopSelect.value = state.settopId;
+
+        setStepsLocked(false);
+
+        settopHint.textContent = state.iptv === "none"
+          ? "IPTV 미포함 시 셋톱박스 임대료는 0원입니다."
+          : "TV 시청에 필요한 셋톱박스 임대료가 월 합계에 반영됩니다.";
+      }
+
+      function renderCompareTable() {
+        var tbody = document.getElementById("compareBody");
+        if (!tbody) return;
+        tbody.innerHTML = Object.keys(CARRIERS).map(function (key) {
+          var c = CARRIERS[key];
+          var cls = key === state.carrier ? ' class="is-selected"' : "";
+          return (
+            "<tr" + cls + ">" +
+              "<td>" + c.name + (key === state.carrier ? ' <span class="badge-soft">선택됨</span>' : "") + "</td>" +
+              "<td>" + formatWon(c.solo["100"]) + " / " + formatWon(c.solo["500"]) + " / " + formatWon(c.solo["1000"]) + "원</td>" +
+              "<td>" + Math.round(c.soloGift["100"] / 10000) + "~" + Math.round(c.soloGift["1000"] / 10000) + "만 원+</td>" +
+              "<td>" + formatWon(c.tv.basic.prices["100"]) + " / " + formatWon(c.tv.basic.prices["500"]) + " / " + formatWon(c.tv.basic.prices["1000"]) + "원</td>" +
+              "<td>" + c.basicChannels + "</td>" +
+              "<td><strong>" + Math.round(c.tvGift["100"] / 10000) + "~" + Math.round(c.tvGift["1000"] / 10000) + "만 원+</strong></td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      function render() {
+        document.querySelectorAll(".carrier-tab").forEach(function (tab) {
+          var active = state.carrier !== null && tab.getAttribute("data-carrier") === state.carrier;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        document.querySelectorAll("#speedChoices .choice-btn").forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.getAttribute("data-speed") === state.speed);
+        });
+
+        document.querySelectorAll("#iptvChoices .choice-btn").forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.getAttribute("data-iptv") === state.iptv);
+        });
+
+        var ctaBtn = document.getElementById("sendToConsultBtn");
+
+        if (!state.carrier || !CARRIERS[state.carrier]) {
+          document.getElementById("basicSubLabel").textContent = "인기 기본형";
+          document.getElementById("premiumSubLabel").textContent = "최다 채널형";
+          document.getElementById("carrierTipTitle").textContent = "통신사 특징 요약";
+          document.getElementById("carrierTipDesc").textContent = "상단에서 통신사를 선택하면 요금·채널·장비 옵션과 함께 핵심 장점이 표시됩니다.";
+
+          document.getElementById("sumCarrier").textContent = "통신사 미선택";
+          document.getElementById("sumMonthly").innerHTML = "-<small> 원/월</small>";
+          document.getElementById("sumPlan").textContent = "먼저 통신사를 선택해 주세요";
+          document.getElementById("sumBaseFee").textContent = "-";
+          document.getElementById("sumRouterFee").textContent = "-";
+          document.getElementById("sumSettopFee").textContent = "-";
+          document.getElementById("sumGift").textContent = "-";
+          document.getElementById("sum3Year").textContent = "-";
+          document.getElementById("sumInstall").textContent = "통신사를 선택하시면 예상 설치비와 결합 조건이 표시됩니다.";
+
+          ctaBtn.classList.add("is-disabled");
+          ctaBtn.setAttribute("aria-disabled", "true");
+          ctaBtn.setAttribute("href", "#");
+          renderCompareTable();
+          return;
+        }
+
+        var c = CARRIERS[state.carrier];
+        document.getElementById("basicSubLabel").textContent = c.tv.basic.short;
+        document.getElementById("premiumSubLabel").textContent = c.tv.premium.short;
+        document.getElementById("carrierTipTitle").textContent = c.name + " 특징 요약";
+        document.getElementById("carrierTipDesc").textContent = c.tip;
+
+        var baseFee = state.iptv === "none" ? c.solo[state.speed] : c.tv[state.iptv].prices[state.speed];
+        var routerObj = c.routers.find(function (r) { return r.id === state.routerId; }) || c.routers[0];
+        var routerFee = routerObj.fee(state.speed);
+        var settopObj = c.settops.find(function (s) { return s.id === state.settopId; }) || c.settops[0];
+        var settopFee = state.iptv === "none" ? 0 : settopObj.fee;
+        var gift = state.iptv === "none" ? c.soloGift[state.speed] : c.tvGift[state.speed];
+
+        var monthlyTotal = baseFee + routerFee + settopFee;
+        var cost3Year = monthlyTotal * 36 - gift;
+        var iptvLabel = state.iptv === "none" ? "미포함" : c.tv[state.iptv].label;
+        var planText = speedLabel(state.speed) + (state.iptv === "none" ? " 인터넷 단독" : " + " + iptvLabel);
+        var giftText = Math.round(gift / 10000) + "만 원 + @";
+
+        document.getElementById("sumCarrier").textContent = c.name;
+        document.getElementById("sumMonthly").innerHTML = formatWon(monthlyTotal) + "<small> 원/월</small>";
+        document.getElementById("sumPlan").textContent = planText;
+        document.getElementById("sumBaseFee").textContent = formatWon(baseFee) + "원";
+        document.getElementById("sumRouterFee").textContent = formatWon(routerFee) + "원";
+        document.getElementById("sumSettopFee").textContent = formatWon(settopFee) + "원";
+        document.getElementById("sumGift").textContent = giftText;
+        document.getElementById("sum3Year").textContent = formatWon(cost3Year) + "원";
+        document.getElementById("sumInstall").textContent = c.installText;
+
+        var qs = new URLSearchParams({
+          carrier: c.name,
+          speed: speedLabel(state.speed),
+          iptv: iptvLabel,
+          router: routerObj.label.replace(/\s*\(.*?\)\s*/g, "").trim(),
+          settop: state.iptv === "none" ? "없음" : settopObj.label.replace(/\s*\(.*?\)\s*/g, "").trim(),
+          monthly: String(monthlyTotal),
+          gift: giftText
+        });
+        ctaBtn.classList.remove("is-disabled");
+        ctaBtn.setAttribute("aria-disabled", "false");
+        ctaBtn.setAttribute("href", "index.html?" + qs.toString() + "#consult");
+
+        var toast = document.getElementById("ctaToast");
+        if (toast) toast.classList.remove("is-visible");
+
+        renderCompareTable();
+      }
+
+      function boot() {
+        try {
+          document.querySelectorAll(".carrier-tab").forEach(function (tab) {
+            tab.addEventListener("click", function () {
+              state.carrier = tab.getAttribute("data-carrier");
+              syncOptionDropdowns();
+              render();
+            });
+          });
+
+          document.querySelectorAll("#speedChoices .choice-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              if (!state.carrier) return;
+              state.speed = btn.getAttribute("data-speed");
+              render();
+            });
+          });
+
+          document.querySelectorAll("#iptvChoices .choice-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              if (!state.carrier) return;
+              state.iptv = btn.getAttribute("data-iptv");
+              syncOptionDropdowns();
+              render();
+            });
+          });
+
+          document.getElementById("routerSelect").addEventListener("change", function (e) {
+            if (!state.carrier) return;
+            state.routerId = e.target.value;
+            render();
+          });
+
+          document.getElementById("settopSelect").addEventListener("change", function (e) {
+            if (!state.carrier) return;
+            state.settopId = e.target.value;
+            render();
+          });
+
+          document.getElementById("sendToConsultBtn").addEventListener("click", function (e) {
+            if (!state.carrier) {
+              e.preventDefault();
+              showCtaToast("먼저 위에서 원하시는 통신사를 선택해 주세요.");
+            }
+          });
+
+          syncOptionDropdowns();
+          render();
+        } catch (err) {
+          if (window.console && console.error) {
+            console.error("SaveMore internet init error:", err);
+          }
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
