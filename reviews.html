@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaveMore | 고객 후기 · 관리</title>
+  <meta name="description" content="인터넷, IPTV, 정수기 실제 이용 고객 후기 모아보기 및 후기 등록·수정·메인 노출 관리 페이지.">
+  <style>
+    :root {
+      --primary: #6D28D9;
+      --primary-dark: #5B21B6;
+      --primary-light: #8B5CF6;
+      --primary-soft: #F5F3FF;
+      --primary-border: #DDD6FE;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --muted: #6B7280;
+      --bg: #FFFFFF;
+      --bg-subtle: #F9FAFB;
+      --border: #E5E7EB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --success: #059669;
+      --success-bg: #ECFDF5;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.05);
+      --shadow-md: 0 10px 28px rgba(109, 40, 217, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg-subtle);
+      line-height: 1.6;
+      padding-bottom: 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .brand .accent { color: var(--primary); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .nav-links a:hover, .nav-links a.is-active { color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #FFFFFF; color: var(--primary); border-color: var(--primary-border); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-ghost { background: #FFFFFF; color: var(--ink-secondary); border-color: var(--border); }
+    .btn-ghost:hover { background: #F3F4F6; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
+    .btn-danger:hover { background: #FEE2E2; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+
+    /* Hero */
+    .page-hero {
+      background: linear-gradient(180deg, #FAF8FF 0%, #FFFFFF 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0 32px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .page-hero h1 { font-size: clamp(26px, 3.5vw, 34px); letter-spacing: -0.025em; margin-bottom: 6px; }
+    .page-hero p { color: var(--ink-secondary); font-size: 15px; }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 24px 0 20px;
+    }
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 24px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+    .stat-sub { font-size: 12px; color: var(--ink-secondary); margin-top: 2px; }
+
+    /* Management Panel */
+    .manage-panel {
+      display: none;
+      background: #FFFFFF;
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .manage-panel.is-open { display: block; }
+    .manage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .manage-head h2 { font-size: 19px; color: var(--primary-dark); }
+    .sync-notice {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--primary-dark);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+    }
+
+    .checkbox-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .checkbox-line input { width: 17px; height: 17px; accent-color: var(--primary); }
+
+    .manage-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #F3F4F6;
+    }
+    .github-sync-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--primary-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sync-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Toast */
+    .toast {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #A7F3D0;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .toast.is-visible { display: block; }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .filter-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--primary-light); color: var(--primary); }
+    .chip.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .search-sort {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-sort input,
+    .search-sort select {
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+      background: #FFFFFF;
+    }
+    .search-sort input { min-width: 210px; }
+
+    /* Review Cards */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .review-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .review-card.is-featured {
+      border-color: var(--primary-border);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%);
+    }
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-featured {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+    .stars { color: #F59E0B; font-size: 14px; letter-spacing: 1px; }
+    .combo { font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); }
+    .quote { font-size: 14px; color: var(--ink-secondary); line-height: 1.65; }
+    .author {
+      padding-top: 10px;
+      border-top: 1px solid #F3F4F6;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .author strong { color: var(--ink); }
+    .author span { color: var(--muted); }
+    .card-admin-bar {
+      display: none;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--primary-border);
+      flex-wrap: wrap;
+    }
+    body.is-managing .card-admin-bar { display: flex; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 20px;
+      background: #FFFFFF;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 56px;
+      background: #111827;
+      color: #D1D5DB;
+      padding: 32px 0;
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-nav a:hover { color: #FFFFFF; }
+
+    @media (max-width: 960px) {
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .reviews-grid,
+      .stats-grid,
+      .form-grid,
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .search-sort input { min-width: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="SaveMore 홈">
+        <span class="brand-mark">S</span>
+        <span>Save<span class="accent">More</span></span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="index.html">홈</a>
+        <a href="internet.html">인터넷·IPTV</a>
+        <a href="reviews.html" class="is-active">고객 후기</a>
+        <a href="index.html#consult">상담신청</a>
+      </nav>
+      <a href="index.html" class="btn btn-outline btn-sm">메인으로 →</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container hero-top">
+      <div>
+        <span class="eyebrow">SaveMore Reviews &amp; Management</span>
+        <h1>고객 후기 모아보기 · 관리</h1>
+        <p>인터넷 · IPTV · 정수기 이용 후기를 카테고리별로 확인하고, 직접 등록·수정·메인 노출 여부를 관리하세요.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="toggleManageBtn">후기 관리 열기</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Stats Summary -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">전체 후기</div>
+        <div class="stat-value" id="statTotal">0건</div>
+        <div class="stat-sub">로컬 저장 기준 실시간 반영</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">평균 평점</div>
+        <div class="stat-value" id="statAvg">0.0</div>
+        <div class="stat-sub" id="statStars">★★★★★</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">메인 노출 후기</div>
+        <div class="stat-value" id="statFeatured">0건</div>
+        <div class="stat-sub">index.html 상단 최대 6건 노출</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">카테고리 분포</div>
+        <div class="stat-value" style="font-size:15px; line-height:1.5; margin-top:6px;" id="statBreakdown">-</div>
+      </div>
+    </div>
+
+    <div class="toast" id="toastMsg" role="status"></div>
+
+    <!-- Management Panel -->
+    <section class="manage-panel" id="managePanel" aria-label="후기 관리 패널">
+      <div class="manage-head">
+        <h2 id="formModeTitle">새 후기 등록</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetDefaultBtn">기본 후기로 초기화</button>
+      </div>
+
+      <div class="sync-notice">
+        <strong>저장 안내:</strong> 브라우저에서 등록·수정·삭제한 후기는 <code>localStorage</code>(<code>savemore_shared_reviews_v1</code>)에 즉시 저장되어 같은 브라우저의 <strong>index.html</strong> 메인 화면에 실시간 반영됩니다. 모든 방문자에게 영구 반영하려면 아래 <strong>reviews-data.js 다운로드</strong> 버튼으로 파일을 받아 GitHub 저장소에 덮어쓰기 업로드하세요.
+      </div>
+
+      <form id="reviewForm">
+        <input type="hidden" id="editReviewId">
+        <div class="form-grid">
+          <div class="field">
+            <label for="revName">작성자명 *</label>
+            <input type="text" id="revName" placeholder="예: 김민지" required>
+          </div>
+          <div class="field">
+            <label for="revInfo">지역 · 가구정보</label>
+            <input type="text" id="revInfo" placeholder="예: 경기 김포시 · 3인 가족">
+          </div>
+          <div class="field">
+            <label for="revCategory">카테고리 *</label>
+            <select id="revCategory">
+              <option value="올인원 결합">올인원 결합</option>
+              <option value="인터넷+IPTV">인터넷+IPTV</option>
+              <option value="정수기">정수기</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="revCombo">이용 상품/조합명 *</label>
+            <input type="text" id="revCombo" placeholder="예: SK브로드밴드 500M + B tv 이코노미" required>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="field">
+              <label for="revRating">평점</label>
+              <select id="revRating">
+                <option value="5">5점 (★★★★★)</option>
+                <option value="4">4점 (★★★★☆)</option>
+                <option value="3">3점 (★★★☆☆)</option>
+                <option value="2">2점 (★★☆☆☆)</option>
+                <option value="1">1점 (★☆☆☆☆)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="revDate">작성일</label>
+              <input type="date" id="revDate">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="revQuote">후기 내용 *</label>
+          <textarea id="revQuote" rows="3" placeholder="설치 경험, 요금 만족도, 상담 친절도 등을 입력해 주세요." required></textarea>
+        </div>
+
+        <div class="manage-actions">
+          <label class="checkbox-line">
+            <input type="checkbox" id="revFeatured" checked>
+            메인 페이지(index.html)에 노출하기
+          </label>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-ghost" id="cancelEditBtn" style="display:none;">수정 취소</button>
+            <button type="submit" class="btn btn-primary" id="submitReviewBtn">후기 등록하기</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="github-sync-box">
+        <div>
+          <strong style="font-size:14px;">GitHub Pages 영구 반영 도우미</strong>
+          <p style="font-size:12.5px; color:var(--muted);">현재 후기 목록을 <code>reviews-data.js</code> 파일이나 JSON으로 내보냅니다.</p>
+        </div>
+        <div class="sync-btns">
+          <button type="button" class="btn btn-primary btn-sm" id="downloadJsBtn">reviews-data.js 다운로드</button>
+          <button type="button" class="btn btn-outline btn-sm" id="copyJsBtn">JS 코드 복사</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="copyJsonBtn">JSON 복사</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse Toolbar -->
+    <div class="toolbar">
+      <div class="filter-chips" role="tablist" aria-label="카테고리 필터">
+        <button type="button" class="chip is-active" data-cat="전체">전체</button>
+        <button type="button" class="chip" data-cat="올인원 결합">올인원 결합</button>
+        <button type="button" class="chip" data-cat="인터넷+IPTV">인터넷+IPTV</button>
+        <button type="button" class="chip" data-cat="정수기">정수기</button>
+      </div>
+      <div class="search-sort">
+        <input type="search" id="searchInput" placeholder="작성자, 상품명, 후기 검색...">
+        <select id="sortSelect" aria-label="정렬 기준">
+          <option value="newest">최신순</option>
+          <option value="rating">평점 높은순</option>
+          <option value="featured">메인 노출 우선</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Reviews Grid -->
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#FFFFFF; font-size:16px;">SaveMore</strong>
+        <p style="color:#9CA3AF; margin-top:6px;">인터넷 · IPTV · 정수기 올인원 결합 절약 센터</p>
+      </div>
+      <div class="footer-nav">
+        <a href="index.html">홈</a>
+        <a href="internet.html">인터넷·IPTV 비교</a>
+        <a href="reviews.html">고객 후기·관리</a>
+        <a href="index.html#consult">상담 신청</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="reviews-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var api = window.SaveMoreReviews;
+      var reviews = [];
+      var activeCategory = "전체";
+      var searchQuery = "";
+      var sortBy = "newest";
+      var isManaging = false;
+
+      function showToast(msg) {
+        var el = document.getElementById("toastMsg");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("is-visible");
+        setTimeout(function () {
+          el.classList.remove("is-visible");
+        }, 3800);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(successMsg);
+        } catch (e) {
+          showToast("복사에 실패했습니다. 다운로드 버튼을 이용해 주세요.");
+        }
+      }
+
+      function updateStats() {
+        var total = reviews.length;
+        var sum = reviews.reduce(function (acc, r) { return acc + (Number(r.rating) || 0); }, 0);
+        var avg = total > 0 ? (sum / total).toFixed(1) : "0.0";
+        var featuredCount = reviews.filter(function (r) { return Boolean(r.featured); }).length;
+
+        var cAll = reviews.filter(function (r) { return r.category === "올인원 결합"; }).length;
+        var cNet = reviews.filter(function (r) { return r.category === "인터넷+IPTV"; }).length;
+        var cPur = reviews.filter(function (r) { return r.category === "정수기"; }).length;
+
+        document.getElementById("statTotal").textContent = total + "건";
+        document.getElementById("statAvg").textContent = avg;
+        document.getElementById("statStars").textContent = api.formatStars(Math.round(Number(avg) || 5));
+        document.getElementById("statFeatured").textContent = featuredCount + "건";
+        document.getElementById("statBreakdown").textContent =
+          "올인원 " + cAll + " · 인터넷+TV " + cNet + " · 정수기 " + cPur;
+      }
+
+      function getFilteredReviews() {
+        var q = searchQuery.trim().toLowerCase();
+        var list = reviews.filter(function (r) {
+          if (activeCategory !== "전체" && r.category !== activeCategory) return false;
+          if (!q) return true;
+          var haystack = (r.name + " " + r.info + " " + r.combo + " " + r.quote + " " + r.category).toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+
+        list.sort(function (a, b) {
+          if (sortBy === "rating") {
+            if (b.rating !== a.rating) return b.rating - a.rating;
+            return String(b.date).localeCompare(String(a.date));
+          }
+          if (sortBy === "featured") {
+            if (Boolean(b.featured) !== Boolean(a.featured)) return b.featured ? 1 : -1;
+            return String(b.date).localeCompare(String(a.date));
+          }
+          return String(b.date).localeCompare(String(a.date));
+        });
+
+        return list;
+      }
+
+      function renderReviews() {
+        var grid = document.getElementById("reviewsGrid");
+        if (!grid) return;
+
+        var list = getFilteredReviews();
+        if (list.length === 0) {
+          grid.innerHTML = '<div class="empty-state">조건에 맞는 후기가 없습니다. 필터나 검색어를 변경해 보세요.</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map(function (r) {
+          return (
+            '<article class="review-card' + (r.featured ? " is-featured" : "") + '">' +
+              '<div>' +
+                '<div class="review-top">' +
+                  '<div class="badge-group">' +
+                    '<span class="badge">' + api.escapeHTML(r.category) + '</span>' +
+                    (r.featured ? '<span class="badge badge-featured">메인 노출</span>' : '') +
+                  '</div>' +
+                  '<span class="stars" aria-label="별점 ' + r.rating + '점">' + api.formatStars(r.rating) + '</span>' +
+                '</div>' +
+                '<div class="combo" style="margin-top:10px;">' + api.escapeHTML(r.combo) + '</div>' +
+                '<p class="quote" style="margin-top:8px;">“' + api.escapeHTML(r.quote) + '”</p>' +
+              '</div>' +
+              '<div>' +
+                '<div class="author">' +
+                  '<strong>' + api.escapeHTML(r.name) + ' · ' + api.escapeHTML(r.info) + '</strong>' +
+                  '<span>' + api.escapeHTML(r.date) + '</span>' +
+                '</div>' +
+                '<div class="card-admin-bar">' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-action="toggle-featured" data-id="' + api.escapeHTML(r.id) + '">' +
+                    (r.featured ? "메인 노출 해제" : "메인 노출") +
+                  '</button>' +
+                  '<button type="button" class="btn btn-ghost btn-sm" data-action="edit" data-id="' + api.escapeHTML(r.id) + '">수정</button>' +
+                  '<button type="button" class="btn btn-danger btn-sm" data-action="delete" data-id="' + api.escapeHTML(r.id) + '">삭제</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function clearForm() {
+        document.getElementById("editReviewId").value = "";
+        document.getElementById("revName").value = "";
+        document.getElementById("revInfo").value = "";
+        document.getElementById("revCategory").value = "올인원 결합";
+        document.getElementById("revCombo").value = "";
+        document.getElementById("revRating").value = "5";
+        document.getElementById("revDate").value = new Date().toISOString().slice(0, 10);
+        document.getElementById("revQuote").value = "";
+        document.getElementById("revFeatured").checked = true;
+        document.getElementById("formModeTitle").textContent = "새 후기 등록";
+        document.getElementById("submitReviewBtn").textContent = "후기 등록하기";
+        document.getElementById("cancelEditBtn").style.display = "none";
+      }
+
+      function loadIntoForm(id) {
+        var target = reviews.find(function (r) { return r.id === id; });
+        if (!target) return;
+        document.getElementById("editReviewId").value = target.id;
+        document.getElementById("revName").value = target.name;
+        document.getElementById("revInfo").value = target.info;
+        document.getElementById("revCategory").value = target.category;
+        document.getElementById("revCombo").value = target.combo;
+        document.getElementById("revRating").value = String(target.rating);
+        document.getElementById("revDate").value = target.date;
+        document.getElementById("revQuote").value = target.quote;
+        document.getElementById("revFeatured").checked = Boolean(target.featured);
+        document.getElementById("formModeTitle").textContent = "후기 수정 (" + target.name + ")";
+        document.getElementById("submitReviewBtn").textContent = "수정 내용 저장";
+        document.getElementById("cancelEditBtn").style.display = "inline-flex";
+        document.getElementById("managePanel").scrollIntoView({ behavior: "smooth" });
+      }
+
+      function refreshAll() {
+        updateStats();
+        renderReviews();
+      }
+
+      function boot() {
+        try {
+          if (!api) {
+            document.getElementById("reviewsGrid").innerHTML = '<div class="empty-state">reviews-data.js 파일을 불러오지 못했습니다.</div>';
+            return;
+          }
+
+          reviews = api.load();
+          document.getElementById("revDate").value = new Date().toISOString().slice(0, 10);
+          refreshAll();
+
+          var toggleManageBtn = document.getElementById("toggleManageBtn");
+          var managePanel = document.getElementById("managePanel");
+          toggleManageBtn.addEventListener("click", function () {
+            isManaging = !isManaging;
+            managePanel.classList.toggle("is-open", isManaging);
+            document.body.classList.toggle("is-managing", isManaging);
+            toggleManageBtn.textContent = isManaging ? "후기 관리 닫기" : "후기 관리 열기";
+          });
+
+          document.querySelectorAll(".chip").forEach(function (chip) {
+            chip.addEventListener("click", function () {
+              activeCategory = chip.getAttribute("data-cat");
+              document.querySelectorAll(".chip").forEach(function (c) {
+                c.classList.toggle("is-active", c === chip);
+              });
+              renderReviews();
+            });
+          });
+
+          document.getElementById("searchInput").addEventListener("input", function (e) {
+            searchQuery = e.target.value;
+            renderReviews();
+          });
+
+          document.getElementById("sortSelect").addEventListener("change", function (e) {
+            sortBy = e.target.value;
+            renderReviews();
+          });
+
+          document.getElementById("reviewForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var editId = document.getElementById("editReviewId").value;
+            var payload = {
+              id: editId || ("rev-" + Date.now()),
+              name: document.getElementById("revName").value.trim(),
+              info: document.getElementById("revInfo").value.trim() || "인증 고객",
+              category: document.getElementById("revCategory").value,
+              combo: document.getElementById("revCombo").value.trim(),
+              rating: Number(document.getElementById("revRating").value) || 5,
+              date: document.getElementById("revDate").value || new Date().toISOString().slice(0, 10),
+              quote: document.getElementById("revQuote").value.trim(),
+              featured: document.getElementById("revFeatured").checked
+            };
+
+            if (editId) {
+              reviews = reviews.map(function (r) { return r.id === editId ? payload : r; });
+              showToast("후기가 수정되어 localStorage에 저장되었습니다.");
+            } else {
+              reviews.unshift(payload);
+              showToast("새 후기가 등록되어 localStorage에 저장되었습니다.");
+            }
+
+            api.save(reviews);
+            clearForm();
+            refreshAll();
+          });
+
+          document.getElementById("cancelEditBtn").addEventListener("click", clearForm);
+
+          document.getElementById("reviewsGrid").addEventListener("click", function (e) {
+            var btn = e.target.closest("button[data-action]");
+            if (!btn) return;
+            var action = btn.getAttribute("data-action");
+            var id = btn.getAttribute("data-id");
+
+            if (action === "toggle-featured") {
+              reviews = reviews.map(function (r) {
+                return r.id === id ? Object.assign({}, r, { featured: !r.featured }) : r;
+              });
+              api.save(reviews);
+              refreshAll();
+              showToast("메인 노출 상태가 변경되었습니다.");
+            } else if (action === "edit") {
+              loadIntoForm(id);
+            } else if (action === "delete") {
+              if (!window.confirm("이 후기를 삭제하시겠습니까?")) return;
+              reviews = reviews.filter(function (r) { return r.id !== id; });
+              api.save(reviews);
+              if (document.getElementById("editReviewId").value === id) clearForm();
+              refreshAll();
+              showToast("후기가 삭제되었습니다.");
+            }
+          });
+
+          document.getElementById("resetDefaultBtn").addEventListener("click", function () {
+            if (!window.confirm("브라우저에 저장된 변경사항을 지우고 기본 후기로 복원하시겠습니까?")) return;
+            reviews = api.reset();
+            clearForm();
+            refreshAll();
+            showToast("기본 후기 목록으로 복원되었습니다.");
+          });
+
+          document.getElementById("downloadJsBtn").addEventListener("click", function () {
+            try {
+              var jsText = api.exportJS(reviews);
+              var blob = new Blob([jsText], { type: "application/javascript;charset=utf-8" });
+              var url = URL.createObjectURL(blob);
+              var a = document.createElement("a");
+              a.href = url;
+              a.download = "reviews-data.js";
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+              showToast("reviews-data.js 파일 다운로드를 시작했습니다.");
+            } catch (err) {
+              showToast("파일 다운로드 중 오류가 발생했습니다. JS 코드 복사를 이용해 주세요.");
+            }
+          });
+
+          document.getElementById("copyJsBtn").addEventListener("click", function () {
+            copyText(api.exportJS(reviews), "reviews-data.js 전체 코드가 클립보드에 복사되었습니다.");
+          });
+
+          document.getElementById("copyJsonBtn").addEventListener("click", function () {
+            copyText(api.exportJSON(reviews), "후기 JSON 데이터가 클립보드에 복사되었습니다.");
+          });
+        } catch (err) {
+          if (window.console && console.error) {
+            console.error("SaveMore reviews init error:", err);
+          }
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
