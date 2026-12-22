@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaveMore — 핸드폰 · 인터넷 · 정수기 통합 가입</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f4fb;
+      --bg-tint: #faf8ff;
+      --dark: #161028;
+      --dark-2: #261947;
+      --text: #181326;
+      --text-sub: #4e4663;
+      --text-muted: #6f6784;
+      --border: #e7e2f2;
+      --border-strong: #d4cbe8;
+      --accent: #6d28d9;
+      --accent-dark: #5b21b6;
+      --accent-bright: #7c3aed;
+      --accent-soft: #f3efff;
+      --accent-border: #ddd6fe;
+      --danger: #e11d48;
+      --amber: #f59e0b;
+      --shadow-sm: 0 2px 10px rgba(22, 16, 40, 0.05);
+      --shadow-md: 0 12px 30px rgba(22, 16, 40, 0.09);
+      --shadow-lg: 0 20px 50px rgba(22, 16, 40, 0.13);
+      --bottom-h: 76px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      display: block;
+      opacity: 1;
+      visibility: visible;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 124px; }
+    body { padding-bottom: var(--bottom-h); overflow-x: hidden; }
+    body.admin-mode { padding-bottom: 0; background: var(--bg-soft); }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(109, 40, 217, 0.4);
+      outline-offset: 2px;
+    }
+
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+    /* Top Chrome: Push-down Promo Bar + Header */
+    .top-chrome { position: sticky; top: 0; z-index: 60; width: 100%; }
+
+    @keyframes pushDownReveal {
+      0% { max-height: 0; opacity: 0; transform: translateY(-10px); }
+      100% { max-height: 160px; opacity: 1; transform: translateY(0); }
+    }
+
+    .promo-bar {
+      background: linear-gradient(90deg, #1b1135 0%, #3b1d7a 50%, #1b1135 100%);
+      color: #fff;
+      overflow: hidden;
+      max-height: 160px;
+      opacity: 1;
+      border-bottom: 1px solid rgba(196, 181, 253, 0.25);
+      animation: pushDownReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: max-height 0.4s ease, opacity 0.3s ease, border-width 0.3s ease;
+    }
+    .promo-bar.dismissed { max-height: 0; opacity: 0; border-bottom-width: 0; animation: none; }
+
+    .promo-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 44px 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      position: relative;
+      text-align: center;
+    }
+    .promo-badge {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .promo-cta {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(221, 214, 254, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .promo-cta:hover { background: rgba(255, 255, 255, 0.24); }
+    .promo-close {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .promo-close:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+    /* Header */
+    .site-header {
+      height: 66px;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .site-header.scrolled { box-shadow: 0 4px 20px rgba(22, 16, 40, 0.08); }
+    .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 20px; letter-spacing: -0.03em; color: var(--dark); flex-shrink: 0; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, #8b5cf6, #5b21b6);
+      display: grid; place-items: center; color: #fff;
+    }
+    .brand-tag { font-size: 10.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 999px; }
+
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { font-size: 14px; font-weight: 600; color: var(--text-sub); white-space: nowrap; }
+    .nav-links a:hover { color: var(--accent); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 20px; border-radius: 999px; font-size: 14.5px; font-weight: 700;
+      border: 1.5px solid transparent; cursor: pointer; white-space: nowrap;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, #7c3aed, #5b21b6); color: #fff; box-shadow: 0 6px 18px rgba(109, 40, 217, 0.26); }
+    .btn-primary:hover { background: linear-gradient(135deg, #6d28d9, #4c1d95); }
+    .btn-dark { background: var(--dark); color: #fff; }
+    .btn-dark:hover { background: var(--dark-2); }
+    .btn-secondary { background: #fff; color: var(--dark); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent-dark); background: var(--accent-soft); }
+    .btn-sm { padding: 8px 15px; font-size: 13px; }
+    .btn-lg { padding: 14px 26px; font-size: 15.5px; }
+    .btn-full { width: 100%; }
+
+    .btn-admin {
+      background: #fff; color: var(--text-muted); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .btn-admin:hover { color: var(--accent-dark); border-color: var(--accent-border); background: var(--accent-soft); }
+
+    .menu-toggle {
+      display: none; width: 38px; height: 38px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; color: var(--dark);
+      align-items: center; justify-content: center; cursor: pointer; font-size: 18px;
+    }
+    .mobile-nav { display: none; background: #fff; border-bottom: 1px solid var(--border); padding: 12px 20px 20px; flex-direction: column; gap: 6px; box-shadow: var(--shadow-md); }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a, .mobile-nav button.mob-link { padding: 10px 8px; font-size: 15px; font-weight: 600; border-radius: 8px; border: 0; background: none; text-align: left; cursor: pointer; color: var(--text); }
+    .mobile-nav a:hover, .mobile-nav button.mob-link:hover { background: var(--bg-soft); color: var(--accent-dark); }
+
+    /* SPA Views */
+    .spa-view { display: none; opacity: 1; visibility: visible; }
+    .spa-view.active { display: block; opacity: 1; visibility: visible; }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 50px;
+      background: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(124, 58, 237, 0.12), transparent 65%), #fff;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; }
+    .eyebrow-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px; border-radius: 999px; background: var(--accent-soft);
+      color: var(--accent-dark); border: 1px solid var(--accent-border);
+      font-size: 12.5px; font-weight: 700; margin-bottom: 18px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-bright); }
+    .hero-title { margin: 0 0 18px; font-size: clamp(32px, 4.5vw, 52px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.16; color: var(--dark); word-break: keep-all; }
+    .hero-title .hl { color: var(--accent); }
+    .hero-sub { margin: 0 0 28px; font-size: clamp(15.5px, 1.4vw, 18px); color: var(--text-sub); line-height: 1.62; word-break: keep-all; max-width: 520px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .hero-notes { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+    .hero-visual {
+      background: linear-gradient(155deg, #faf8ff, #efe9fc);
+      border: 1px solid var(--accent-border);
+      border-radius: 26px; padding: 20px; box-shadow: var(--shadow-md);
+    }
+    .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .bento-card {
+      background: #fff; border: 1px solid rgba(221, 214, 254, 0.85);
+      border-radius: 18px; padding: 16px; box-shadow: var(--shadow-sm);
+    }
+    .bento-card.wide { grid-column: span 2; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .bento-card.dark { background: linear-gradient(135deg, #1b1135, #311d63); color: #fff; border-color: #2e1d5e; }
+    .bento-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 10px; }
+    .bento-card h3 { margin: 0 0 3px; font-size: 15px; font-weight: 700; word-break: keep-all; }
+    .bento-card p { margin: 0; font-size: 12.5px; color: var(--text-muted); word-break: keep-all; }
+    .bento-card.dark p { color: rgba(237, 233, 254, 0.82); }
+    .bento-price { margin-top: 8px; font-size: 14.5px; font-weight: 800; color: var(--dark); }
+    .save-pill { background: rgba(167, 139, 250, 0.22); border: 1px solid rgba(221, 214, 254, 0.4); border-radius: 12px; padding: 8px 13px; text-align: right; flex-shrink: 0; }
+    .save-pill span { display: block; font-size: 11px; color: #ddd6fe; }
+    .save-pill strong { display: block; font-size: 19px; color: #fff; font-weight: 800; }
+
+    .trust-strip { margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .trust-item strong { display: block; font-size: clamp(20px, 2.3vw, 26px); font-weight: 800; color: var(--dark); letter-spacing: -0.02em; }
+    .trust-item span { font-size: 12.5px; color: var(--text-muted); }
+
+    /* Bands */
+    section.band { padding: 72px 0; }
+    section.band-soft { background: var(--bg-soft); }
+    .sec-head { text-align: center; max-width: 660px; margin: 0 auto 38px; }
+    .sec-eyebrow { display: inline-block; font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+    .sec-title { margin: 0 0 12px; font-size: clamp(25px, 3.2vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.24; color: var(--dark); word-break: keep-all; }
+    .sec-desc { margin: 0; font-size: 15.5px; color: var(--text-sub); word-break: keep-all; }
+
+    /* Calculator */
+    .calc-shell { background: #fff; border: 1px solid var(--border); border-radius: 28px; box-shadow: var(--shadow-lg); overflow: hidden; display: grid; grid-template-columns: 1.16fr 0.84fr; }
+    .calc-left { padding: 32px; }
+    .calc-right { background: linear-gradient(165deg, #161028, #2a1855); color: #fff; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .step-row { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--accent-dark); margin-bottom: 12px; }
+    .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+
+    .bundle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+    .bundle-opt {
+      position: relative; display: flex; flex-direction: column; gap: 6px; padding: 14px 12px;
+      border: 2px solid var(--border); border-radius: 14px; background: #fff; cursor: pointer; user-select: none;
+      transition: all 0.15s ease;
+    }
+    .bundle-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .bundle-opt.active { border-color: var(--accent); background: var(--accent-soft); }
+    .bundle-top { display: flex; justify-content: space-between; align-items: center; }
+    .chk-box { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--border-strong); background: #fff; display: grid; place-items: center; font-size: 12px; color: transparent; font-weight: 900; }
+    .bundle-opt.active .chk-box { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .bundle-opt strong { font-size: 14.5px; color: var(--dark); }
+    .bundle-opt small { font-size: 11.5px; color: var(--text-muted); }
+    .bundle-opt em { font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--accent); }
+
+    .sub-box { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 14px; padding: 16px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 20px; }
+    .sub-group { transition: opacity 0.2s ease, filter 0.2s ease; }
+    .sub-group.disabled { opacity: 0.42; filter: grayscale(0.5); }
+    .sub-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .sub-head span { color: var(--accent); font-size: 12.5px; font-weight: 800; }
+    .sub-hint { display: none; margin-top: 6px; font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+    .sub-group.disabled .sub-hint { display: block; }
+
+    .line-blocks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .line-block {
+      border: 1.5px solid var(--border-strong); background: #fff; border-radius: 11px; padding: 9px 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      cursor: pointer; font-size: 11.5px; font-weight: 700; color: var(--text-sub);
+      transition: all 0.15s ease;
+    }
+    .line-block.selected { background: linear-gradient(150deg, #7c3aed, #5b21b6); border-color: #5b21b6; color: #fff; }
+    .line-block:disabled { cursor: not-allowed; }
+
+    .seg { display: grid; grid-template-columns: 1fr 1fr; background: #e9e4f5; padding: 4px; border-radius: 11px; gap: 4px; }
+    .seg button { border: 0; background: transparent; padding: 11px 6px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--text-sub); cursor: pointer; }
+    .seg button.active { background: #fff; color: var(--accent-dark); box-shadow: 0 2px 6px rgba(22, 16, 40, 0.1); }
+    .seg button:disabled { cursor: not-allowed; }
+
+    .reci-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .reci-card { background: var(--bg-tint); border: 1px solid var(--border); border-radius: 11px; padding: 11px; }
+    .reci-card strong { display: block; font-size: 12px; color: var(--dark); margin-bottom: 2px; }
+    .reci-card span { font-size: 11px; color: var(--text-muted); line-height: 1.35; display: block; word-break: keep-all; }
+
+    .warn-msg { display: none; color: var(--danger); font-size: 12.5px; font-weight: 700; margin-top: 8px; }
+    .warn-msg.show { display: block; }
+
+    /* Right summary */
+    .scarcity-pill { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(251, 113, 133, 0.35); border-radius: 11px; padding: 9px 13px; margin-bottom: 18px; font-size: 12px; }
+    .scarcity-pill strong { color: #fda4af; }
+    .bar-wrap { margin-bottom: 18px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 12px; color: rgba(237, 233, 254, 0.85); margin-bottom: 6px; }
+    .bar-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+    .bar-fill { height: 100%; width: 82%; border-radius: 999px; background: linear-gradient(90deg, #a78bfa, #e879f9); }
+    .tier-badge { display: inline-block; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(167, 139, 250, 0.24); color: #ddd6fe; margin-bottom: 10px; }
+    .res-box { border-top: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid rgba(255,255,255,0.14); padding: 14px 0; margin-bottom: 16px; }
+    .res-line { display: flex; justify-content: space-between; font-size: 13.5px; color: rgba(237,233,254,0.8); margin-bottom: 7px; }
+    .res-line.save { color: #c4b5fd; font-weight: 700; }
+    .res-line.total { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.22); color: #fff; margin-bottom: 0; align-items: baseline; }
+    .res-line.total strong { font-size: 28px; font-weight: 800; }
+    .gift-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(221,214,254,0.18); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; }
+    .gift-box small { display: block; font-size: 11px; color: rgba(237,233,254,0.72); }
+    .gift-box strong { font-size: 15px; color: #fde68a; }
+    .calc-note { font-size: 11.5px; color: rgba(237,233,254,0.62); margin: 10px 0 0; line-height: 1.4; }
+
+    /* Authority + Advisor */
+    .auth-strip { margin-top: 24px; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .badge-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .a-badge { padding: 7px 12px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--dark); }
+    .advisor { margin-top: 16px; background: linear-gradient(135deg, #f3efff, #fff); border: 1px solid var(--accent-border); border-radius: 18px; padding: 20px 22px; display: flex; align-items: center; gap: 16px; }
+    .advisor-av { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #4c1d95); color: #fff; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    .advisor h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--dark); }
+    .advisor p { margin: 0; font-size: 13.5px; color: var(--text-sub); word-break: keep-all; }
+
+    /* Products */
+    .prod-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 24px; }
+    .prod-tab { padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; color: var(--text-sub); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .prod-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .p-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 22px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .p-card.featured { background: linear-gradient(170deg, #1b1135, #311d63); border-color: #2e1d5e; color: #fff; box-shadow: var(--shadow-lg); }
+    .p-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); margin-bottom: 12px; width: fit-content; }
+    .p-card.featured .p-tag { background: rgba(167,139,250,0.25); color: #ddd6fe; }
+    .p-card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+    .p-desc { margin: 0 0 14px; font-size: 13px; color: var(--text-sub); word-break: keep-all; }
+    .p-card.featured .p-desc { color: rgba(237,233,254,0.8); }
+    .p-price { padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 14px; font-size: 22px; font-weight: 800; color: var(--dark); }
+    .p-card.featured .p-price { border-color: rgba(255,255,255,0.16); color: #ddd6fe; }
+    .p-price small { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .p-card.featured .p-price small { color: rgba(237,233,254,0.72); }
+    .p-list { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--text-sub); }
+    .p-card.featured .p-list { color: rgba(245,243,255,0.92); }
+
+    .cmp-wrap { margin-top: 28px; background: #fff; border: 1px solid var(--border); border-radius: 18px; overflow-x: auto; box-shadow: var(--shadow-sm); }
+    .cmp-table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13.5px; }
+    .cmp-table th, .cmp-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    .cmp-table thead th { background: var(--bg-soft); color: var(--dark); }
+    .cmp-table thead th.hl-col { background: var(--accent-soft); color: var(--accent-dark); }
+    .cmp-table tbody td.hl-col { background: rgba(243, 239, 255, 0.55); color: var(--accent-dark); font-weight: 700; }
+
+    /* Reviews */
+    .filter-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter-btn { padding: 7px 16px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text-sub); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .filter-btn.active { background: var(--dark); border-color: var(--dark); color: #fff; }
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .rev-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; box-shadow: var(--shadow-sm); }
+    .rev-top { display: flex; justify-content: space-between; align-items: center; }
+    .stars { color: var(--amber); font-size: 14px; letter-spacing: 1px; }
+    .v-tag { font-size: 11px; font-weight: 700; color: var(--accent-dark); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
+    .rev-quote { margin: 0; font-size: 14px; color: var(--text); word-break: keep-all; }
+    .rev-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
+    .rev-user { display: flex; align-items: center; gap: 9px; }
+    .rev-av { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); font-size: 11.5px; font-weight: 800; display: grid; place-items: center; }
+    .rev-name { font-size: 13px; font-weight: 700; color: var(--dark); }
+    .rev-info { font-size: 11.5px; color: var(--text-muted); }
+    .rev-combo { font-size: 11px; font-weight: 700; background: var(--bg-soft); color: var(--text-sub); padding: 3px 8px; border-radius: 7px; }
+
+    /* Subpage Hero (Reviews Full) */
+    .sub-hero { background: linear-gradient(135deg, #1b1135, #311d63); color: #fff; padding: 42px 0; }
+    .back-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(221,214,254,0.35); border-radius: 999px; padding: 7px 15px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .back-btn:hover { background: rgba(255,255,255,0.22); }
+
+    /* Lead Form */
+    .consult-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 32px; align-items: start; }
+    .proc-list { display: flex; flex-direction: column; gap: 14px; margin: 22px 0; }
+    .proc-item { display: flex; gap: 12px; align-items: flex-start; }
+    .proc-n { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    .proc-item h4 { margin: 0 0 2px; font-size: 14.5px; color: var(--dark); }
+    .proc-item p { margin: 0; font-size: 13px; color: var(--text-muted); }
+    .sum-card { background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 16px; padding: 16px 18px; }
+    .sum-card small { display: block; font-size: 11.5px; font-weight: 700; color: var(--accent-dark); margin-bottom: 4px; }
+    .sum-card strong { display: block; font-size: 15px; color: var(--dark); margin-bottom: 2px; }
+    .sum-card span { font-size: 13px; color: var(--accent); font-weight: 600; }
+
+    .form-card { background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 28px; box-shadow: var(--shadow-lg); }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .f-group { margin-bottom: 16px; }
+    .f-label { display: block; font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .f-input, .f-select, .f-area { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border-strong); border-radius: 11px; font-size: 14px; color: var(--dark); background: #fff; }
+    .f-area { resize: vertical; min-height: 70px; }
+    .f-input.invalid { border-color: var(--danger); }
+    .f-err { display: none; font-size: 12px; color: var(--danger); margin-top: 5px; font-weight: 600; }
+    .f-err.show { display: block; }
+    .chk-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .chk-pill { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 8px; border: 1.5px solid var(--border-strong); border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text-sub); }
+    .chk-pill.checked { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+    .consent-box { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--bg-soft); padding: 11px 13px; border-radius: 11px; font-size: 12.5px; }
+    .consent-box label { display: flex; align-items: center; gap: 7px; font-weight: 600; cursor: pointer; }
+    .link-btn { background: none; border: 0; color: var(--text-muted); font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+    .success-box { display: none; text-align: center; padding: 12px 4px; }
+    .success-box.show { display: block; }
+    .receipt { text-align: left; background: var(--bg-soft); border-radius: 14px; padding: 14px 16px; margin: 16px 0 20px; font-size: 13.5px; }
+    .r-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); gap: 10px; }
+    .r-row:last-child { border-bottom: 0; }
+    .r-row span { color: var(--text-muted); }
+
+    /* FAQ */
+    .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-item.open { border-color: var(--accent); }
+    .faq-q { width: 100%; background: none; border: 0; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 15.5px; font-weight: 700; color: var(--dark); text-align: left; cursor: pointer; }
+    .faq-a { display: none; padding: 0 20px 18px; font-size: 14px; color: var(--text-sub); word-break: keep-all; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Footer */
+    .site-footer { background: var(--dark); color: rgba(237,233,254,0.74); padding: 40px 0 36px; font-size: 13px; }
+    .footer-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 16px; }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links button { background: none; border: 0; color: rgba(237,233,254,0.84); font-size: 13px; font-weight: 600; cursor: pointer; padding: 0; }
+    .footer-links button:hover { color: #fff; text-decoration: underline; }
+    .footer-disc { font-size: 12px; color: rgba(237,233,254,0.58); max-width: 820px; word-break: keep-all; }
+
+    /* Fixed Bottom [상담신청] Bar */
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 55;
+      background: rgba(22, 16, 40, 0.96); border-top: 1px solid rgba(167, 139, 250, 0.28);
+      padding: 11px 0; box-shadow: 0 -6px 24px rgba(22, 16, 40, 0.22);
+    }
+    body.admin-mode .bottom-bar { display: none; }
+    .bottom-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .bottom-copy { color: #fff; flex-shrink: 0; }
+    .bottom-copy strong { display: block; font-size: 14.5px; }
+    .bottom-copy span { display: block; font-size: 11.5px; color: #ddd6fe; }
+    .bottom-form { display: flex; gap: 8px; flex: 1; max-width: 580px; justify-content: flex-end; }
+    .b-input { flex: 1; min-width: 120px; padding: 10px 13px; border-radius: 9px; border: 1.5px solid rgba(221,214,254,0.3); background: rgba(255,255,255,0.1); color: #fff; font-size: 13.5px; }
+    .b-input::placeholder { color: rgba(237,233,254,0.65); }
+    .b-input.invalid { border-color: #fb7185; }
+
+    /* Admin View */
+    .admin-wrap { padding: 30px 0 64px; }
+    .admin-top { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; box-shadow: var(--shadow-sm); }
+    .admin-top h1 { margin: 0 0 3px; font-size: 20px; color: var(--dark); }
+    .admin-top p { margin: 0; font-size: 13px; color: var(--text-muted); }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .a-tab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 13px; font-weight: 700; color: var(--text-sub); cursor: pointer; }
+    .a-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .a-panel { display: none; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: var(--shadow-sm); }
+    .a-panel.active { display: block; }
+    .a-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .a-field { display: flex; flex-direction: column; gap: 5px; }
+    .a-field.full { grid-column: span 2; }
+    .a-field label { font-size: 12px; font-weight: 700; color: var(--text-sub); }
+    .a-subcard { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .a-subcard h4 { margin: 0 0 10px; font-size: 13.5px; color: var(--accent-dark); }
+
+    /* Modal & Toast */
+    .modal-bg { position: fixed; inset: 0; background: rgba(22,16,40,0.58); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 20px; max-width: 480px; width: 100%; padding: 24px; box-shadow: var(--shadow-lg); max-height: 85vh; overflow-y: auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-head h3 { margin: 0; font-size: 18px; }
+    .modal-body { font-size: 13.5px; color: var(--text-sub); margin-bottom: 18px; }
+    .modal-actions { display: flex; gap: 8px; }
+
+    .toast {
+      position: fixed; bottom: calc(var(--bottom-h) + 14px); left: 50%; transform: translateX(-50%);
+      background: var(--dark); color: #fff; border: 1px solid rgba(196,181,253,0.35);
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 95; text-align: center;
+    }
+    body.admin-mode .toast { bottom: 20px; }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 1000px) {
+      .hero-grid, .calc-shell, .consult-grid { grid-template-columns: 1fr; }
+      .prod-grid { grid-template-columns: repeat(2, 1fr); }
+      .rev-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 780px) {
+      :root { --bottom-h: 132px; }
+      .nav-links, .header-actions .btn, .header-actions .btn-admin { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .bottom-inner { flex-direction: column; align-items: stretch; gap: 7px; }
+      .bottom-copy { display: flex; justify-content: space-between; align-items: baseline; }
+      .bottom-form { max-width: none; flex-wrap: wrap; }
+      .bottom-form .btn { flex: 1 1 100%; }
+      .bundle-grid, .sub-box, .reci-row, .f-row, .chk-row, .a-grid { grid-template-columns: 1fr; }
+      .a-field.full { grid-column: span 1; }
+      .prod-grid, .rev-grid { grid-template-columns: 1fr; }
+      .bento-card.wide { flex-direction: column; align-items: flex-start; }
+      .advisor { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Stack -->
+  <div class="top-chrome">
+    <div id="promoBar" class="promo-bar" role="region" aria-label="12월 한정 특가 안내">
+      <div class="promo-inner">
+        <span class="promo-badge" data-copy="promoBadge">12월 한정</span>
+        <span data-copy="promoMessage">한번에 묶음 상품 특가: 핸드폰+인터넷+정수기 동시 가입 시 월 최대 21,000원 결합 할인 + 최대 47만원 상당 지원 &amp; 첫 달 요금 지원</span>
+        <a href="#calculator" class="promo-cta" id="promoCtaLink" data-copy="promoCta">혜택 확인하기 →</a>
+        <button type="button" id="closePromo" class="promo-close" aria-label="배너 닫기">×</button>
+      </div>
+    </div>
+
+    <header id="siteHeader" class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" id="brandHome">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 7v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V7l-8-5z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <span data-copy="brandName">SaveMore</span>
+          <span class="brand-tag" data-copy="brandTag">ALL-IN-ONE</span>
+        </a>
+
+        <nav class="nav-links" aria-label="주요 메뉴">
+          <a href="#calculator" class="nav-go">핵심혜택</a>
+          <a href="#products" class="nav-go">단독/결합 요금</a>
+          <a href="#reviews" class="nav-go">실제후기</a>
+          <a href="#faq" class="nav-go">자주 묻는 질문</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn-admin" id="openAdminBtn">관리자</button>
+          <a href="#consult" class="btn btn-primary btn-sm nav-go" data-copy="headerCta">무료 견적 확인</a>
+          <button type="button" id="menuToggle" class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="모바일 메뉴">
+      <a href="#calculator" class="nav-go">핵심혜택</a>
+      <a href="#products" class="nav-go">단독/결합 요금</a>
+      <a href="#reviews" class="nav-go">실제후기</a>
+      <a href="#faq" class="nav-go">자주 묻는 질문</a>
+      <button type="button" class="mob-link" id="openAdminMobile">관리자 문구 관리</button>
+      <a href="#consult" class="btn btn-primary btn-full nav-go" data-copy="headerCta">무료 견적 확인</a>
+    </nav>
+  </div>
+
+  <!-- VIEW 1: MAIN LANDING -->
+  <div id="landingView" class="spa-view active">
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="eyebrow-pill"><span class="dot"></span><span data-copy="heroEyebrow">선착순 올인원 결합 지원 · 이달 잔여 14건</span></div>
+              <h1 class="hero-title">
+                <span data-copy="heroTitle1">핸드폰, 인터넷, 정수기.</span><br>
+                <span class="hl" data-copy="heroTitle2">한 번에 묶어 더 가볍게.</span>
+              </h1>
+              <p class="hero-sub" data-copy="heroSub">통신사·렌탈사마다 따로 알아보느라 쓰던 시간과 비용을 줄이세요. 복잡한 약정이나 숨은 조건 없이, 3분 만에 우리 집에 맞는 최대 결합 혜택을 투명하게 계산해 드립니다.</p>
+              <div class="hero-btns">
+                <a href="#calculator" class="btn btn-primary btn-lg nav-go" data-copy="heroCta1">3분 맞춤 혜택 확인 →</a>
+                <a href="#products" class="btn btn-secondary btn-lg nav-go" data-copy="heroCta2">단독/결합 요금 보기</a>
+              </div>
+              <div class="hero-notes">
+                <span>✓ 상담 후 미가입 가능</span>
+                <span>✓ 불필요한 부가서비스 없음</span>
+                <span>✓ 문자 우선 안내</span>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <div class="bento">
+                <div class="bento-card">
+                  <div class="bento-ico" style="background:#ede9fe;color:#6d28d9;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+                  </div>
+                  <h3 data-copy="heroPhoneName">핸드폰 (5G · LTE)</h3>
+                  <p data-copy="heroPhoneSub">통신 3사 · 자급제 비교</p>
+                  <div class="bento-price"><span data-copy="prodPhonePrice">월 33,000원~</span> <small style="font-weight:500;color:var(--text-muted)">예시</small></div>
+                </div>
+                <div class="bento-card">
+                  <div class="bento-ico" style="background:#f3e8ff;color:#7e22ce;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5a11 11 0 0 1 14 0"/><path d="M8.5 16a6 6 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></svg>
+                  </div>
+                  <h3 data-copy="heroInternetName">인터넷 (· IPTV)</h3>
+                  <p data-copy="heroInternetSub">500M · 1G 초고속 연결</p>
+                  <div class="bento-price"><span data-copy="prodInternetPrice">월 22,000원~</span> <small style="font-weight:500;color:var(--text-muted)">예시</small></div>
+                </div>
+                <div class="bento-card wide">
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <div class="bento-ico" style="background:#e0e7ff;color:#4338ca;margin:0;">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.7l5.6 5.6a8 8 0 1 1-11.2 0z"/></svg>
+                    </div>
+                    <div>
+                      <h3 data-copy="heroWaterName">직수 · 얼음 정수기 렌탈</h3>
+                      <p data-copy="heroWaterSub">정기 케어 &amp; 필터 교체 포함</p>
+                    </div>
+                  </div>
+                  <div class="bento-price" style="margin:0;white-space:nowrap;"><span data-copy="prodWaterPrice">월 24,900원~</span> <small style="font-weight:500;color:var(--text-muted)">예시</small></div>
+                </div>
+                <div class="bento-card wide dark">
+                  <div>
+                    <h3 data-copy="heroBundleTitle">올인원 3종 동시 결합 시</h3>
+                    <p data-copy="heroBundleDesc">매월 중복 할인 + 통합 지원 혜택 적용 (예시 기준)</p>
+                  </div>
+                  <div class="save-pill">
+                    <span>예상 절감액</span>
+                    <strong data-copy="heroBundleVal">월 -21,000원</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-item"><strong data-copy="trust1Val">48,200+</strong><span data-copy="trust1Label">누적 가입·상담 완료 (예시)</span></div>
+            <div class="trust-item"><strong data-copy="trust2Val">4.9 / 5.0</strong><span data-copy="trust2Label">최근 고객 만족도 평점</span></div>
+            <div class="trust-item"><strong data-copy="trust3Val">공식 인증</strong><span data-copy="trust3Label">통신 3사 · 주요 렌탈 공식 파트너</span></div>
+            <div class="trust-item"><strong data-copy="trust4Val">최대 1분</strong><span data-copy="trust4Label">무료 요금 진단 &amp; 위약금 확인</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bundle Calculator -->
+      <section id="calculator" class="band band-soft">
+        <div class="container">
+          <div class="sec-head">
+            <h2 class="sec-title" data-copy="calcTitle">필요한 상품만 고르고, 아낄 수 있는 금액부터 먼저 확인하세요.</h2>
+            <p class="sec-desc" data-copy="calcDesc">연락처 입력 없이 조합별 예상 요금과 지원 혜택 등급을 즉시 비교해 볼 수 있어요.</p>
+          </div>
+
+          <div class="calc-shell">
+            <div class="calc-left">
+              <div class="step-row"><span class="step-num">1</span><span>원하시는 상품을 선택해 주세요 (복수 선택 가능)</span></div>
+              <div class="bundle-grid">
+                <label class="bundle-opt active" data-cat="phone">
+                  <input type="checkbox" id="calcPhone" checked>
+                  <div class="bundle-top"><span>📱</span><span class="chk-box">✓</span></div>
+                  <strong>핸드폰</strong><small>5G · LTE · 번호이동</small><em>월 33,000원~</em>
+                </label>
+                <label class="bundle-opt active" data-cat="internet">
+                  <input type="checkbox" id="calcInternet" checked>
+                  <div class="bundle-top"><span>📶</span><span class="chk-box">✓</span></div>
+                  <strong>인터넷 (·TV)</strong><small>초고속 · 와이파이</small><em>월 22,000원~</em>
+                </label>
+                <label class="bundle-opt active" data-cat="water">
+                  <input type="checkbox" id="calcWater" checked>
+                  <div class="bundle-top"><span>💧</span><span class="chk-box">✓</span></div>
+                  <strong>정수기</strong><small>직수 · 냉온 · 얼음</small><em>월 24,900원~</em>
+                </label>
+              </div>
+
+              <div class="step-row"><span class="step-num">2</span><span>이용 환경에 맞게 조정해 보세요 (예시 계산용)</span></div>
+              <div class="sub-box">
+                <div class="sub-group" id="phoneLinesGroup">
+                  <div class="sub-head"><strong>핸드폰 회선 수</strong><span id="phoneLinesVal">1회선</span></div>
+                  <div class="line-blocks" role="group" aria-label="핸드폰 회선 수 누적 선택">
+                    <button type="button" class="line-block selected" data-line="1" aria-pressed="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+                      <span>1회선</span>
+                    </button>
+                    <button type="button" class="line-block" data-line="2" aria-pressed="false">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+                      <span>2회선</span>
+                    </button>
+                    <button type="button" class="line-block" data-line="3" aria-pressed="false">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+                      <span>3회선</span>
+                    </button>
+                    <button type="button" class="line-block" data-line="4" aria-pressed="false">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+                      <span>4회선</span>
+                    </button>
+                  </div>
+                  <div class="sub-hint">‘핸드폰’ 상품을 선택하시면 활성화됩니다.</div>
+                </div>
+
+                <div class="sub-group" id="internetSpeedGroup">
+                  <div class="sub-head"><strong>인터넷 속도</strong><span id="speedVal">500M</span></div>
+                  <div class="seg">
+                    <button type="button" class="speed-btn active" data-speed="500">500M (기본)</button>
+                    <button type="button" class="speed-btn" data-speed="1000">1G (기가)</button>
+                  </div>
+                  <div class="sub-hint">‘인터넷’ 상품을 선택하시면 활성화됩니다.</div>
+                </div>
+              </div>
+
+              <div class="reci-row">
+                <div class="reci-card"><strong>✓ 1분 무료 요금 진단</strong><span>현재 요금 대비 절감 가능액 무료 분석</span></div>
+                <div class="reci-card"><strong>✓ 설치비 · 가입비 지원</strong><span>결합 조건 충족 시 초기 비용 최소화</span></div>
+                <div class="reci-card"><strong>✓ 기존 위약금 지원 안내</strong><span>잔여 약정 및 유리한 교체 시점 제안</span></div>
+              </div>
+              <div id="calcWarn" class="warn-msg">최소 1개 이상의 상품을 선택해 주세요.</div>
+            </div>
+
+            <div class="calc-right">
+              <div>
+                <div class="scarcity-pill"><strong data-copy="scarcityBadge">이달 선착순 혜택 마감 임박</strong><span id="countdownText">계산 중</span></div>
+                <div class="bar-wrap">
+                  <div class="bar-label"><span data-copy="scarcityStatusLabel">12월 특별 지원 소진 현황</span><span><strong style="color:#ddd6fe">82%</strong> · 14자리 남음</span></div>
+                  <div class="bar-track"><div class="bar-fill"></div></div>
+                </div>
+                <div class="tier-badge" id="resultTier">올인원 3종 최대 혜택 티어</div>
+                <div class="res-box">
+                  <div class="res-line"><span>단독 가입 시 합산 (예시)</span><span id="baseTotal" style="text-decoration:line-through">79,900원</span></div>
+                  <div class="res-line save"><span>예상 월 결합 할인</span><span id="monthlySave">-21,000원</span></div>
+                  <div class="res-line save"><span>연간 예상 절감액</span><span id="yearlySave">연 252,000원</span></div>
+                  <div class="res-line total"><span>할인 후 예상 월 요금</span><strong id="finalTotal">58,900원</strong></div>
+                </div>
+                <div class="gift-box"><small>예상 지원 · 사은품 혜택 범위 (예시)</small><strong id="giftTier">최대 47만원 상당 + 첫 달 요금 지원 대상</strong></div>
+              </div>
+              <div>
+                <button type="button" id="applyCalcBtn" class="btn btn-primary btn-lg btn-full" data-copy="calcCta">이 구성으로 무료 상담 신청하기 →</button>
+                <p class="calc-note">* 위 금액은 예시 기준이며 실제 통신사/렌탈사 정책에 따라 달라질 수 있습니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-strip">
+            <strong style="font-size:13.5px;color:var(--dark);">안심하고 비교할 수 있는 공식 기준</strong>
+            <div class="badge-list">
+              <span class="a-badge">통신 3사 공식 취급 파트너</span>
+              <span class="a-badge">KC 안전 인증 정수기</span>
+              <span class="a-badge">개인정보 목적 외 미사용</span>
+              <span class="a-badge">위약금 · 약정 사전 고지</span>
+            </div>
+          </div>
+
+          <div class="advisor">
+            <div class="advisor-av">서연</div>
+            <div>
+              <h4 data-copy="advisorName">김서연 수석 컨설턴트 · 누적 상담 4,200건+</h4>
+              <p data-copy="advisorQuote">“복잡한 약정이나 숨은 조건 없이 한 번에 안내해 드립니다. 당장 바꾸기 불리한 조건이라면 기존 약정을 유지하시는 게 낫다고 솔직하게 말씀드려요.”</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Section: 단독/결합 요금 -->
+      <section id="products" class="band">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-eyebrow" data-copy="productsEyebrow">단독/결합 요금</span>
+            <h2 class="sec-title" data-copy="productsTitle">단독/결합 요금 한눈에 비교</h2>
+            <p class="sec-desc" data-copy="productsDesc">모든 가격은 예시 기준입니다. 상품을 선택하면 아래 상담 신청서에 자동으로 체크됩니다.</p>
+          </div>
+
+          <div class="prod-tabs" role="tablist">
+            <button type="button" class="prod-tab active" data-ptab="cards">단독/결합 요금</button>
+            <button type="button" class="prod-tab" data-ptab="table">상세 비교표</button>
+          </div>
+
+          <div id="prodCards" class="prod-grid">
+            <article class="p-card">
+              <div>
+                <span class="p-tag">통신 3사 · 알뜰 비교</span>
+                <h3 data-copy="cardPhoneTitle">핸드폰</h3>
+                <p class="p-desc" data-copy="cardPhoneDesc">최신 기기 변경부터 유심 번호이동, 가족 결합까지 한 번에 비교하세요.</p>
+                <div class="p-price"><span data-copy="prodPhonePrice">월 33,000원~</span> <small>/ 회선</small></div>
+                <ul class="p-list"><li>✓ 데이터 맞춤 요금제 추천</li><li>✓ 가족 회선 결합 추가 할인</li><li>✓ 고가 요금제 강요 없음</li></ul>
+              </div>
+              <button type="button" class="btn btn-secondary btn-full preselect-btn" data-sel="phone">이 상품으로 상담하기</button>
+            </article>
+            <article class="p-card">
+              <div>
+                <span class="p-tag">초고속 안정 연결</span>
+                <h3 data-copy="cardInternetTitle">인터넷 (·TV)</h3>
+                <p class="p-desc" data-copy="cardInternetDesc">1인가구 100M부터 재택·게이밍 1G까지 공간에 맞는 속도를 제안합니다.</p>
+                <div class="p-price"><span data-copy="prodInternetPrice">월 22,000원~</span> <small>/ 단독</small></div>
+                <ul class="p-list"><li>✓ 와이파이6 공유기 기본 포함</li><li>✓ 설치비 지원 · 빠른 일정 조율</li><li>✓ 기존 약정 해지 시점 체크</li></ul>
+              </div>
+              <button type="button" class="btn btn-secondary btn-full preselect-btn" data-sel="internet">이 상품으로 상담하기</button>
+            </article>
+            <article class="p-card">
+              <div>
+                <span class="p-tag">위생 케어 포함</span>
+                <h3 data-copy="cardWaterTitle">정수기</h3>
+                <p class="p-desc" data-copy="cardWaterDesc">슬림 직수형부터 얼음·냉온수 모델까지 주방 공간과 관리 주기에 맞춥니다.</p>
+                <div class="p-price"><span data-copy="prodWaterPrice">월 24,900원~</span> <small>/ 케어포함</small></div>
+                <ul class="p-list"><li>✓ 자가관리 / 방문관리 선택</li><li>✓ 등록비·설치비 면제 조건 매칭</li><li>✓ 타사 렌탈 보상 여부 확인</li></ul>
+              </div>
+              <button type="button" class="btn btn-secondary btn-full preselect-btn" data-sel="water">이 상품으로 상담하기</button>
+            </article>
+            <article class="p-card featured">
+              <div>
+                <span class="p-tag">BEST · 가장 많이 선택</span>
+                <h3 data-copy="cardComboTitle">올인원 3종 결합</h3>
+                <p class="p-desc" data-copy="cardComboDesc">핸드폰 + 인터넷 + 정수기를 한 번에 정리하고 최대 혜택을 받으세요.</p>
+                <div class="p-price"><span data-copy="cardComboPrice">월 58,900원~</span> <small>/ 통합</small></div>
+                <ul class="p-list"><li>✓ 단독 대비 매월 최대 21,000원 절감</li><li>✓ 첫 달 요금 지원 + 최대 사은품</li><li>✓ 전담 매니저 1:1 통합 일정 조율</li></ul>
+              </div>
+              <button type="button" class="btn btn-primary btn-full preselect-btn" data-sel="all" data-copy="cardComboCta">올인원 최대 혜택 상담</button>
+            </article>
+          </div>
+
+          <div id="prodTable" class="cmp-wrap">
+            <table class="cmp-table">
+              <thead><tr><th>비교 항목 (예시)</th><th>단독 가입 (1종)</th><th>더블 결합 (2종)</th><th class="hl-col">올인원 결합 (3종)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>월 결합 할인</strong></td><td>기본 요금제 할인</td><td>월 9,000~14,000원</td><td class="hl-col">월 21,000~38,000원</td></tr>
+                <tr><td><strong>지원 · 사은품 티어</strong></td><td>기본 지원</td><td>확대 지원</td><td class="hl-col">최대 티어 + 첫 달 요금 지원</td></tr>
+                <tr><td><strong>상담 및 일정 관리</strong></td><td>개별 문의</td><td>1회 통합 상담</td><td class="hl-col">전담 매니저 1:1 원스톱</td></tr>
+                <tr><td><strong>위약금 · 설치비 점검</strong></td><td>요청 시 안내</td><td>사전 무료 진단</td><td class="hl-col">사전 무료 진단 + 우선 지원</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reviews -->
+      <section id="reviews" class="band band-soft">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-eyebrow" data-copy="reviewsEyebrow">실제 가입 후기</span>
+            <h2 class="sec-title" data-copy="reviewsTitle">직접 비교하고 선택한 고객님들의 후기</h2>
+            <p class="sec-desc" data-copy="reviewsDesc">예시 후기 데이터로 구성되어 있으며 조합별로 필터링해 보실 수 있습니다.</p>
+          </div>
+          <div class="filter-row" id="homeFilters">
+            <button type="button" class="filter-btn active" data-filter="all">전체</button>
+            <button type="button" class="filter-btn" data-filter="combo3">올인원 결합</button>
+            <button type="button" class="filter-btn" data-filter="combo2">핸드폰+인터넷</button>
+            <button type="button" class="filter-btn" data-filter="water">정수기</button>
+          </div>
+          <div id="homeReviewsGrid" class="rev-grid"></div>
+          <div style="text-align:center;margin-top:28px;">
+            <button type="button" id="moreReviewsBtn" class="btn btn-secondary btn-lg">더보기 (전체 12개 후기 보기) →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Consult Form -->
+      <section id="consult" class="band">
+        <div class="container">
+          <div class="consult-grid">
+            <div>
+              <span class="sec-eyebrow">무료 맞춤 견적 신청</span>
+              <h2 class="sec-title" style="text-align:left;" data-copy="consultTitle">간단히 남겨주시면 투명한 견적부터 보내드립니다.</h2>
+              <p class="sec-desc" style="text-align:left;" data-copy="consultDesc">상담 신청은 가입 약정이 아닙니다. 기존 조건이 더 유리하면 그대로 유지하시라고 안내합니다.</p>
+              <div class="proc-list">
+                <div class="proc-item"><span class="proc-n">1</span><div><h4>30초 무료 견적 신청</h4><p>이름, 연락처, 관심 상품만 간단히 체크하세요.</p></div></div>
+                <div class="proc-item"><span class="proc-n">2</span><div><h4>1:1 투명 비교표 안내</h4><p>원하는 방식(전화·문자)으로 예상 요금과 지원금을 정리합니다.</p></div></div>
+                <div class="proc-item"><span class="proc-n">3</span><div><h4>선택 시 통합 일정 조율</h4><p>마음에 드실 때만 개통·설치 일정을 잡아드립니다.</p></div></div>
+              </div>
+              <div class="sum-card">
+                <small>현재 선택하신 관심 조합 (계산기 연동)</small>
+                <strong id="sumItems">핸드폰 · 인터넷(·TV) · 정수기</strong>
+                <span id="sumBenefit">예상 월 21,000원 절감 · 올인원 3종 최대 혜택 티어</span>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <form id="consultForm" novalidate>
+                <div class="f-row">
+                  <div class="f-group">
+                    <label class="f-label" for="userName">이름 *</label>
+                    <input type="text" id="userName" class="f-input" placeholder="예: 홍길동">
+                    <div class="f-err" id="errName">이름을 2자 이상 입력해 주세요.</div>
+                  </div>
+                  <div class="f-group">
+                    <label class="f-label" for="userPhone">연락처 *</label>
+                    <input type="tel" id="userPhone" class="f-input" placeholder="010-1234-5678" maxlength="13">
+                    <div class="f-err" id="errPhone">올바른 휴대폰 번호를 입력해 주세요.</div>
+                  </div>
+                </div>
+                <div class="f-group">
+                  <span class="f-label">관심 상품 선택 *</span>
+                  <div class="chk-row">
+                    <label class="chk-pill checked"><input type="checkbox" id="formPhone" checked> 핸드폰</label>
+                    <label class="chk-pill checked"><input type="checkbox" id="formInternet" checked> 인터넷(·TV)</label>
+                    <label class="chk-pill checked"><input type="checkbox" id="formWater" checked> 정수기</label>
+                  </div>
+                  <div class="f-err" id="errProd">최소 1개 이상의 상품을 선택해 주세요.</div>
+                </div>
+                <div class="f-group">
+                  <label class="f-label" for="callTime">희망 연락 시간</label>
+                  <select id="callTime" class="f-select">
+                    <option value="문자 우선 안내 (통화 부담 없음)">문자 우선 안내 (통화 부담 없음)</option>
+                    <option value="언제든 가능">언제든 가능</option>
+                    <option value="오전 (09:00 ~ 12:00)">오전 (09:00 ~ 12:00)</option>
+                    <option value="오후 (13:00 ~ 18:00)">오후 (13:00 ~ 18:00)</option>
+                    <option value="저녁 (18:00 ~ 21:00)">저녁 (18:00 ~ 21:00)</option>
+                  </select>
+                </div>
+                <div class="f-group">
+                  <div class="consent-box">
+                    <label><input type="checkbox" id="privacyOk"> 개인정보 수집·이용 동의 (필수)</label>
+                    <button type="button" class="link-btn" data-modal="privacy">내용 보기</button>
+                  </div>
+                  <div class="f-err" id="errConsent">동의 체크가 필요합니다.</div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-full" data-copy="consultCta">무료 맞춤 혜택 받기</button>
+                <p style="text-align:center;font-size:12px;color:var(--text-muted);margin:10px 0 0;">* 데모 화면으로 실제 서버 전송이나 전화 영업이 발생하지 않습니다.</p>
+              </form>
+
+              <div id="submitSuccess" class="success-box">
+                <div style="width:54px;height:54px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin:0 auto 12px;font-size:26px;">✓</div>
+                <span class="p-tag" style="margin:0 auto 10px;">데모 접수 완료 · 실제 전송 없음</span>
+                <h3 style="margin:0 0 6px;">상담 요청이 시뮬레이션되었습니다</h3>
+                <div id="receiptBox" class="receipt"></div>
+                <button type="button" id="resetFormBtn" class="btn btn-secondary btn-full">다시 선택하기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="band band-soft">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-eyebrow" data-copy="faqEyebrow">자주 묻는 질문</span>
+            <h2 class="sec-title" data-copy="faqTitle">신청 전 가장 많이 궁금해하시는 내용</h2>
+            <p class="sec-desc" data-copy="faqDesc">위약금, 사은품 지급, 설치 일정까지 투명하게 정리해 드렸습니다.</p>
+          </div>
+          <div id="faqList" class="faq-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- VIEW 2: FULL REVIEWS -->
+  <div id="reviewsFullView" class="spa-view">
+    <div class="sub-hero">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <button type="button" id="backFromReviews" class="back-btn">← 돌아가기</button>
+          <span style="background:rgba(255,255,255,0.14);padding:6px 13px;border-radius:999px;font-size:13px;font-weight:700;">★ 평균 4.9 / 5.0 · 전체 <span id="fullCount">12</span>건</span>
+        </div>
+        <h1 style="margin:0 0 8px;font-size:clamp(26px,3.5vw,38px);">고객님들의 실제 가입 후기 전체보기</h1>
+        <p style="margin:0;color:rgba(237,233,254,0.82);font-size:15px;">조합별 필터를 눌러 가입 사례를 확인해 보세요. (예시 데이터)</p>
+      </div>
+    </div>
+    <section class="band band-soft" style="min-height:55vh;">
+      <div class="container">
+        <div class="filter-row" id="fullFilters">
+          <button type="button" class="filter-btn active" data-filter="all">전체</button>
+          <button type="button" class="filter-btn" data-filter="combo3">올인원 결합</button>
+          <button type="button" class="filter-btn" data-filter="combo2">핸드폰+인터넷</button>
+          <button type="button" class="filter-btn" data-filter="water">정수기</button>
+        </div>
+        <div id="fullReviewsGrid" class="rev-grid"></div>
+        <div style="text-align:center;margin-top:30px;">
+          <button type="button" id="reviewsToConsult" class="btn btn-primary btn-lg">내 조합 무료 견적 확인하기 →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW 3: ADMIN PAGE -->
+  <div id="adminView" class="spa-view">
+    <div class="container admin-wrap">
+      <div class="admin-top">
+        <div>
+          <h1>SaveMore 문구 관리 페이지</h1>
+          <p>모든 주요 문구를 수정해 즉시 반영하고 저장할 수 있습니다. (저장소 미지원 시 현재 세션 메모리로 유지)</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="adminReset" class="btn btn-secondary btn-sm">기본값 초기화</button>
+          <button type="button" id="adminBack" class="btn btn-dark btn-sm">← 메인으로 돌아가기</button>
+          <button type="button" id="adminSave" class="btn btn-primary btn-sm">저장 및 적용</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="a-tab active" data-atab="hero">상단 배너 · 히어로</button>
+        <button type="button" class="a-tab" data-atab="calc">계산기 · 상담</button>
+        <button type="button" class="a-tab" data-atab="products">단독/결합 요금</button>
+        <button type="button" class="a-tab" data-atab="reviews">후기 편집</button>
+        <button type="button" class="a-tab" data-atab="faq">FAQ · 하단 배너 · 푸터</button>
+      </div>
+
+      <div class="a-panel active" id="apanel-hero">
+        <div class="a-grid">
+          <div class="a-field"><label>브랜드명</label><input class="f-input" data-edit="brandName"></div>
+          <div class="a-field"><label>브랜드 태그</label><input class="f-input" data-edit="brandTag"></div>
+          <div class="a-field"><label>상단 배너 배지</label><input class="f-input" data-edit="promoBadge"></div>
+          <div class="a-field"><label>상단 배너 버튼</label><input class="f-input" data-edit="promoCta"></div>
+          <div class="a-field full"><label>상단 배너 내용 (한번에 묶음 상품)</label><textarea class="f-area" data-edit="promoMessage"></textarea></div>
+          <div class="a-field"><label>헤더 버튼</label><input class="f-input" data-edit="headerCta"></div>
+          <div class="a-field"><label>히어로 상단 배지</label><input class="f-input" data-edit="heroEyebrow"></div>
+          <div class="a-field"><label>히어로 제목 1줄</label><input class="f-input" data-edit="heroTitle1"></div>
+          <div class="a-field"><label>히어로 제목 2줄</label><input class="f-input" data-edit="heroTitle2"></div>
+          <div class="a-field full"><label>히어로 부제목</label><textarea class="f-area" data-edit="heroSub"></textarea></div>
+          <div class="a-field"><label>히어로 메인 버튼</label><input class="f-input" data-edit="heroCta1"></div>
+          <div class="a-field"><label>히어로 보조 버튼</label><input class="f-input" data-edit="heroCta2"></div>
+          <div class="a-field"><label>히어로 다크카드 제목</label><input class="f-input" data-edit="heroBundleTitle"></div>
+          <div class="a-field"><label>히어로 다크카드 절감액</label><input class="f-input" data-edit="heroBundleVal"></div>
+          <div class="a-field full"><label>히어로 다크카드 설명</label><input class="f-input" data-edit="heroBundleDesc"></div>
+          <div class="a-field"><label>신뢰지표 1 수치</label><input class="f-input" data-edit="trust1Val"></div>
+          <div class="a-field"><label>신뢰지표 1 라벨</label><input class="f-input" data-edit="trust1Label"></div>
+          <div class="a-field"><label>신뢰지표 2 수치</label><input class="f-input" data-edit="trust2Val"></div>
+          <div class="a-field"><label>신뢰지표 2 라벨</label><input class="f-input" data-edit="trust2Label"></div>
+          <div class="a-field"><label>신뢰지표 3 수치</label><input class="f-input" data-edit="trust3Val"></div>
+          <div class="a-field"><label>신뢰지표 3 라벨</label><input class="f-input" data-edit="trust3Label"></div>
+          <div class="a-field"><label>신뢰지표 4 수치</label><input class="f-input" data-edit="trust4Val"></div>
+          <div class="a-field"><label>신뢰지표 4 라벨</label><input class="f-input" data-edit="trust4Label"></div>
+        </div>
+      </div>
+
+      <div class="a-panel" id="apanel-calc">
+        <div class="a-grid">
+          <div class="a-field full"><label>계산기 제목</label><input class="f-input" data-edit="calcTitle"></div>
+          <div class="a-field full"><label>계산기 설명</label><textarea class="f-area" data-edit="calcDesc"></textarea></div>
+          <div class="a-field"><label>희소성 배지</label><input class="f-input" data-edit="scarcityBadge"></div>
+          <div class="a-field"><label>소진 현황 라벨</label><input class="f-input" data-edit="scarcityStatusLabel"></div>
+          <div class="a-field full"><label>계산기 버튼</label><input class="f-input" data-edit="calcCta"></div>
+          <div class="a-field full"><label>컨설턴트 이름</label><input class="f-input" data-edit="advisorName"></div>
+          <div class="a-field full"><label>컨설턴트 메시지</label><textarea class="f-area" data-edit="advisorQuote"></textarea></div>
+          <div class="a-field full"><label>상담 섹션 제목</label><input class="f-input" data-edit="consultTitle"></div>
+          <div class="a-field full"><label>상담 섹션 설명</label><textarea class="f-area" data-edit="consultDesc"></textarea></div>
+          <div class="a-field"><label>상담 제출 버튼</label><input class="f-input" data-edit="consultCta"></div>
+        </div>
+      </div>
+
+      <div class="a-panel" id="apanel-products">
+        <div class="a-grid">
+          <div class="a-field"><label>섹션 라벨</label><input class="f-input" data-edit="productsEyebrow"></div>
+          <div class="a-field"><label>섹션 제목</label><input class="f-input" data-edit="productsTitle"></div>
+          <div class="a-field full"><label>섹션 설명</label><input class="f-input" data-edit="productsDesc"></div>
+          <div class="a-field"><label>핸드폰 카드 제목</label><input class="f-input" data-edit="cardPhoneTitle"></div>
+          <div class="a-field"><label>핸드폰 가격</label><input class="f-input" data-edit="prodPhonePrice"></div>
+          <div class="a-field full"><label>핸드폰 설명</label><input class="f-input" data-edit="cardPhoneDesc"></div>
+          <div class="a-field"><label>인터넷 카드 제목</label><input class="f-input" data-edit="cardInternetTitle"></div>
+          <div class="a-field"><label>인터넷 가격</label><input class="f-input" data-edit="prodInternetPrice"></div>
+          <div class="a-field full"><label>인터넷 설명</label><input class="f-input" data-edit="cardInternetDesc"></div>
+          <div class="a-field"><label>정수기 카드 제목</label><input class="f-input" data-edit="cardWaterTitle"></div>
+          <div class="a-field"><label>정수기 가격</label><input class="f-input" data-edit="prodWaterPrice"></div>
+          <div class="a-field full"><label>정수기 설명</label><input class="f-input" data-edit="cardWaterDesc"></div>
+          <div class="a-field"><label>올인원 제목</label><input class="f-input" data-edit="cardComboTitle"></div>
+          <div class="a-field"><label>올인원 가격</label><input class="f-input" data-edit="cardComboPrice"></div>
+          <div class="a-field"><label>올인원 설명</label><input class="f-input" data-edit="cardComboDesc"></div>
+          <div class="a-field"><label>올인원 버튼</label><input class="f-input" data-edit="cardComboCta"></div>
+        </div>
+      </div>
+
+      <div class="a-panel" id="apanel-reviews">
+        <div class="a-grid" style="margin-bottom:16px;">
+          <div class="a-field"><label>후기 라벨</label><input class="f-input" data-edit="reviewsEyebrow"></div>
+          <div class="a-field"><label>후기 제목</label><input class="f-input" data-edit="reviewsTitle"></div>
+          <div class="a-field full"><label>후기 설명</label><input class="f-input" data-edit="reviewsDesc"></div>
+        </div>
+        <div id="adminRevList"></div>
+      </div>
+
+      <div class="a-panel" id="apanel-faq">
+        <div class="a-grid" style="margin-bottom:16px;">
+          <div class="a-field"><label>하단 배너 제목</label><input class="f-input" data-edit="bottomTitle"></div>
+          <div class="a-field"><label>하단 배너 설명</label><input class="f-input" data-edit="bottomSub"></div>
+          <div class="a-field"><label>하단 배너 버튼</label><input class="f-input" data-edit="bottomCta"></div>
+          <div class="a-field"><label>FAQ 라벨</label><input class="f-input" data-edit="faqEyebrow"></div>
+          <div class="a-field"><label>FAQ 제목</label><input class="f-input" data-edit="faqTitle"></div>
+          <div class="a-field"><label>FAQ 설명</label><input class="f-input" data-edit="faqDesc"></div>
+          <div class="a-field full"><label>푸터 안내 문구</label><textarea class="f-area" data-edit="footerDisc"></textarea></div>
+        </div>
+        <div id="adminFaqList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="color:#fff;font-size:17px;" data-copy="brandName">SaveMore</strong>
+          <div style="font-size:12px;margin-top:4px;">핸드폰 · 인터넷 · 정수기 통합 비교 가입 안내 (데모)</div>
+        </div>
+        <div class="footer-links">
+          <button type="button" data-modal="terms">이용약관</button>
+          <button type="button" data-modal="privacy">개인정보처리방침</button>
+          <button type="button" data-modal="notice">유의사항</button>
+          <button type="button" id="openAdminFooter">문구 관리</button>
+        </div>
+      </div>
+      <p class="footer-disc" data-copy="footerDisc">본 페이지는 SaveMore 핸드폰·인터넷·정수기 통합 가입 랜딩페이지 데모입니다. 표시된 요금, 절감액, 사은품 티어 및 후기는 예시 데이터입니다.</p>
+      <p style="margin:10px 0 0;font-size:12px;color:rgba(237,233,254,0.45);">© 2026 SaveMore Demo.</p>
+    </div>
+  </footer>
+
+  <!-- Fixed Bottom [상담신청] Banner -->
+  <div class="bottom-bar" role="region" aria-label="빠른 상담신청">
+    <div class="container bottom-inner">
+      <div class="bottom-copy">
+        <strong data-copy="bottomTitle">빠른 무료 상담신청</strong>
+        <span data-copy="bottomSub">이름·연락처만 남기면 문자 견적 안내 (데모)</span>
+      </div>
+      <form id="quickForm" class="bottom-form" novalidate>
+        <label class="sr-only" for="qName">이름</label>
+        <input id="qName" class="b-input" type="text" placeholder="이름">
+        <label class="sr-only" for="qPhone">휴대폰 번호</label>
+        <input id="qPhone" class="b-input" type="tel" placeholder="010-1234-5678" maxlength="13">
+        <button type="submit" class="btn btn-primary" data-copy="bottomCta">상담신청</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal & Toast -->
+  <div id="infoModal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="modalTitle">안내</h3><button type="button" id="modalClose" style="border:0;background:var(--bg-soft);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;">×</button></div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'savemore_v2_data';
+      var memoryStore = {};
+
+      function safeGet(key) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            return window.localStorage.getItem(key);
+          }
+        } catch (e) {}
+        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+      }
+
+      function safeSet(key, val) {
+        memoryStore[key] = val;
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(key, val);
+          }
+        } catch (e) {}
+      }
+
+      var DEFAULT_COPY = {
+        brandName: 'SaveMore',
+        brandTag: 'ALL-IN-ONE',
+        promoBadge: '12월 한정',
+        promoMessage: '한번에 묶음 상품 특가: 핸드폰+인터넷+정수기 동시 가입 시 월 최대 21,000원 결합 할인 + 최대 47만원 상당 지원 & 첫 달 요금 지원',
+        promoCta: '혜택 확인하기 →',
+        headerCta: '무료 견적 확인',
+        heroEyebrow: '선착순 올인원 결합 지원 · 이달 잔여 14건',
+        heroTitle1: '핸드폰, 인터넷, 정수기.',
+        heroTitle2: '한 번에 묶어 더 가볍게.',
+        heroSub: '통신사·렌탈사마다 따로 알아보느라 쓰던 시간과 비용을 줄이세요. 복잡한 약정이나 숨은 조건 없이, 3분 만에 우리 집에 맞는 최대 결합 혜택을 투명하게 계산해 드립니다.',
+        heroCta1: '3분 맞춤 혜택 확인 →',
+        heroCta2: '단독/결합 요금 보기',
+        heroPhoneName: '핸드폰 (5G · LTE)',
+        heroPhoneSub: '통신 3사 · 자급제 비교',
+        heroInternetName: '인터넷 (· IPTV)',
+        heroInternetSub: '500M · 1G 초고속 연결',
+        heroWaterName: '직수 · 얼음 정수기 렌탈',
+        heroWaterSub: '정기 케어 & 필터 교체 포함',
+        heroBundleTitle: '올인원 3종 동시 결합 시',
+        heroBundleDesc: '매월 중복 할인 + 통합 지원 혜택 적용 (예시 기준)',
+        heroBundleVal: '월 -21,000원',
+        trust1Val: '48,200+',
+        trust1Label: '누적 가입·상담 완료 (예시)',
+        trust2Val: '4.9 / 5.0',
+        trust2Label: '최근 고객 만족도 평점',
+        trust3Val: '공식 인증',
+        trust3Label: '통신 3사 · 주요 렌탈 공식 파트너',
+        trust4Val: '최대 1분',
+        trust4Label: '무료 요금 진단 & 위약금 확인',
+        calcTitle: '필요한 상품만 고르고, 아낄 수 있는 금액부터 먼저 확인하세요.',
+        calcDesc: '연락처 입력 없이 조합별 예상 요금과 지원 혜택 등급을 즉시 비교해 볼 수 있어요.',
+        scarcityBadge: '이달 선착순 혜택 마감 임박',
+        scarcityStatusLabel: '12월 특별 지원 소진 현황',
+        calcCta: '이 구성으로 무료 상담 신청하기 →',
+        advisorName: '김서연 수석 컨설턴트 · 누적 상담 4,200건+',
+        advisorQuote: '“복잡한 약정이나 숨은 조건 없이 한 번에 안내해 드립니다. 당장 바꾸기 불리한 조건이라면 기존 약정을 유지하시는 게 낫다고 솔직하게 말씀드려요.”',
+        productsEyebrow: '단독/결합 요금',
+        productsTitle: '단독/결합 요금 한눈에 비교',
+        productsDesc: '모든 가격은 예시 기준입니다. 상품을 선택하면 아래 상담 신청서에 자동으로 체크됩니다.',
+        cardPhoneTitle: '핸드폰',
+        prodPhonePrice: '월 33,000원~',
+        cardPhoneDesc: '최신 기기 변경부터 유심 번호이동, 가족 결합까지 한 번에 비교하세요.',
+        cardInternetTitle: '인터넷 (·TV)',
+        prodInternetPrice: '월 22,000원~',
+        cardInternetDesc: '1인가구 100M부터 재택·게이밍 1G까지 공간에 맞는 속도를 제안합니다.',
+        cardWaterTitle: '정수기',
+        prodWaterPrice: '월 24,900원~',
+        cardWaterDesc: '슬림 직수형부터 얼음·냉온수 모델까지 주방 공간과 관리 주기에 맞춥니다.',
+        cardComboTitle: '올인원 3종 결합',
+        cardComboPrice: '월 58,900원~',
+        cardComboDesc: '핸드폰 + 인터넷 + 정수기를 한 번에 정리하고 최대 혜택을 받으세요.',
+        cardComboCta: '올인원 최대 혜택 상담',
+        reviewsEyebrow: '실제 가입 후기',
+        reviewsTitle: '직접 비교하고 선택한 고객님들의 후기',
+        reviewsDesc: '예시 후기 데이터로 구성되어 있으며 조합별로 필터링해 보실 수 있습니다.',
+        consultTitle: '간단히 남겨주시면 투명한 견적부터 보내드립니다.',
+        consultDesc: '상담 신청은 가입 약정이 아닙니다. 기존 조건이 더 유리하면 그대로 유지하시라고 안내합니다.',
+        consultCta: '무료 맞춤 혜택 받기',
+        faqEyebrow: '자주 묻는 질문',
+        faqTitle: '신청 전 가장 많이 궁금해하시는 내용',
+        faqDesc: '위약금, 사은품 지급, 설치 일정까지 투명하게 정리해 드렸습니다.',
+        bottomTitle: '빠른 무료 상담신청',
+        bottomSub: '이름·연락처만 남기면 문자 견적 안내 (데모)',
+        bottomCta: '상담신청',
+        footerDisc: '본 페이지는 SaveMore 핸드폰·인터넷·정수기 통합 가입 랜딩페이지 데모입니다. 표시된 요금, 절감액, 사은품 티어 및 후기는 예시 데이터입니다.'
+      };
+
+      var DEFAULT_REVIEWS = [
+        { category: 'combo3', rating: 5, name: '박지*님', info: '김포시 · 3인가구', combo: '올인원 3종', quote: '이사하면서 핸드폰·인터넷·정수기를 한꺼번에 알아보기 막막했는데 문자 하나로 깔끔하게 비교표를 보내주셔서 정말 편했어요.' },
+        { category: 'combo2', rating: 5, name: '이민*님', info: '서울 마포구 · 1인가구', combo: '핸드폰+인터넷', quote: '전화 영업처럼 재촉하지 않고 요금제 차이를 표로 정리해 준 점이 가장 좋았습니다. 불필요한 부가서비스가 전혀 없었어요.' },
+        { category: 'water', rating: 5, name: '최유*님', info: '수원시 · 신혼부부', combo: '정수기 단독', quote: '좁은 주방에 맞는 슬림 직수형을 추천해 주시고 자가관리와 방문관리 장단점을 솔직하게 비교해 주셔서 만족합니다.' },
+        { category: 'combo3', rating: 5, name: '정현*님', info: '인천 송도 · 가족결합', combo: '올인원 3종', quote: '부모님 댁 인터넷·정수기와 제 핸드폰을 함께 결합하니 예상보다 할인 폭이 컸습니다. 사은품 지급 안내도 명확했어요.' },
+        { category: 'combo2', rating: 4, name: '김태*님', info: '성남시 · 재택근무', combo: '핸드폰+인터넷', quote: '계산기에서 미리 본 금액과 실제 안내 조건이 거의 같았어요. 500M면 충분하다고 정직하게 추천해 주셔서 신뢰가 갔습니다.' },
+        { category: 'water', rating: 5, name: '한소*님', info: '용인시 · 4인가구', combo: '정수기 단독', quote: '얼음 정수기 렌탈료를 한 번에 비교하고 설치비 면제 조건까지 챙겼어요. 강요 없이 짧게 안내받아 부담 없었습니다.' },
+        { category: 'combo3', rating: 5, name: '송재*님', info: '부산 해운대구 · 4인가구', combo: '올인원 3종', quote: '가족 3회선과 인터넷, 정수기를 SaveMore로 한 번에 정리하니 관리도 편하고 월 고정비가 눈에 띄게 줄었어요.' },
+        { category: 'combo2', rating: 5, name: '윤서*님', info: '서울 송파구 · 직장인', combo: '핸드폰+인터넷', quote: '기존 약정이 2개월 남았는데 위약금과 혜택을 정확히 계산해서 가장 유리한 교체 날짜를 짚어주셨습니다.' },
+        { category: 'water', rating: 5, name: '강다*님', info: '고양시 · 2인가구', combo: '정수기 단독', quote: '필터 교체 주기와 위생 케어 조건을 이해하기 쉽게 설명해 주셔서 고민 없이 선택했습니다.' },
+        { category: 'combo3', rating: 5, name: '임준*님', info: '대전 유성구 · 신혼부부', combo: '올인원 3종', quote: '입주 준비하면서 통신과 정수기만큼은 SaveMore에서 한 번에 끝냈어요. 첫 달 요금 지원 덕분에 부담을 덜었습니다.' },
+        { category: 'combo2', rating: 4, name: '오하*님', info: '화성 동탄 · 3인가구', combo: '핸드폰+인터넷', quote: '통화하기 어려운 육아 중에도 문자 우선 안내가 가능해서 정말 편했습니다. 주말 설치로 바로 진행했어요.' },
+        { category: 'water', rating: 5, name: '서지*님', info: '안양시 · 1인가구', combo: '정수기 단독', quote: '생수 구매 비용과 비교해서 월 렌탈료가 합리적인지 친절하게 계산해 주셔서 만족하며 사용 중입니다.' }
+      ];
+
+      var DEFAULT_FAQS = [
+        { q: '기존 약정 위약금이 남아 있는데 바꿀 수 있나요?', a: '네, 가능합니다. 잔여 약정과 예상 위약금을 먼저 확인한 뒤 교체 혜택과 비교해 실제로 유리한 경우에만 추천해 드립니다.' },
+        { q: '사은품과 요금 지원은 언제 지급되나요?', a: '일반적으로 설치·개통 완료 후 영업일 기준 1~3일 내(상품별 정책 기준)에 지급되며, 정확한 일정은 가입 전 문자로 안내합니다.' },
+        { q: '설치 및 개통 일정은 얼마나 걸리나요?', a: '보통 신청 후 2~4일 이내 희망 날짜에 조율 가능하며, 이사 일정이나 주말 설치 여부도 함께 확인해 드립니다.' },
+        { q: '3가지를 꼭 다 묶어야 하나요? 단독 가입도 가능한가요?', a: '아닙니다. 필요한 상품 1가지만 단독으로 신청하셔도 동일하게 투명한 비교 안내를 받으실 수 있습니다.' },
+        { q: '상담 신청하면 가입을 강요하나요?', a: '전혀 그렇지 않습니다. 문자 우선 안내를 선택하시면 통화 부담 없이 비교표만 먼저 받아보실 수 있습니다.' }
+      ];
+
+      function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+      function loadData() {
+        try {
+          var raw = safeGet(STORAGE_KEY);
+          if (!raw) return { copy: clone(DEFAULT_COPY), reviews: clone(DEFAULT_REVIEWS), faqs: clone(DEFAULT_FAQS) };
+          var parsed = JSON.parse(raw);
+          return {
+            copy: Object.assign(clone(DEFAULT_COPY), parsed.copy || {}),
+            reviews: Array.isArray(parsed.reviews) && parsed.reviews.length ? parsed.reviews : clone(DEFAULT_REVIEWS),
+            faqs: Array.isArray(parsed.faqs) && parsed.faqs.length ? parsed.faqs : clone(DEFAULT_FAQS)
+          };
+        } catch (e) {
+          return { copy: clone(DEFAULT_COPY), reviews: clone(DEFAULT_REVIEWS), faqs: clone(DEFAULT_FAQS) };
+        }
+      }
+
+      var data = loadData();
+      var state = { phone: true, internet: true, water: true, lines: 1, speed: '500', homeFilter: 'all', fullFilter: 'all' };
+      var PRICES = { phone: 33000, internet: { '500': 22000, '1000': 27500 }, water: 24900 };
+
+      function $(s) { return document.querySelector(s); }
+      function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+      function won(n) { return Math.max(0, Math.round(n)).toLocaleString('ko-KR') + '원'; }
+      function esc(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      var toastTimer = null;
+      function toast(msg) {
+        var el = $('#toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+      }
+
+      function applyCopy() {
+        document.title = data.copy.brandName + ' — 핸드폰 · 인터넷 · 정수기 통합 가입';
+        $$('[data-copy]').forEach(function (el) {
+          var k = el.getAttribute('data-copy');
+          if (Object.prototype.hasOwnProperty.call(data.copy, k)) el.textContent = data.copy[k];
+        });
+        renderReviews();
+        renderFaqs();
+      }
+
+      function reviewHTML(r) {
+        var n = Math.max(1, Math.min(5, Number(r.rating) || 5));
+        var stars = '★'.repeat(n) + '☆'.repeat(5 - n);
+        var av = (r.name || '고객').replace(/님$/, '').slice(0, 3);
+        return '<article class="rev-card">' +
+          '<div><div class="rev-top"><span class="stars">' + stars + '</span><span class="v-tag">가입 확인</span></div>' +
+          '<p class="rev-quote">“' + esc(r.quote) + '”</p></div>' +
+          '<div class="rev-foot"><div class="rev-user"><div class="rev-av">' + esc(av) + '</div>' +
+          '<div><div class="rev-name">' + esc(r.name) + '</div><div class="rev-info">' + esc(r.info) + '</div></div></div>' +
+          '<span class="rev-combo">' + esc(r.combo) + '</span></div></article>';
+      }
+
+      function renderReviews() {
+        var hList = data.reviews.filter(function (r) { return state.homeFilter === 'all' || r.category === state.homeFilter; }).slice(0, 6);
+        $('#homeReviewsGrid').innerHTML = hList.map(reviewHTML).join('');
+        $('#moreReviewsBtn').textContent = '더보기 (전체 ' + data.reviews.length + '개 후기 보기) →';
+
+        var fList = data.reviews.filter(function (r) { return state.fullFilter === 'all' || r.category === state.fullFilter; });
+        $('#fullReviewsGrid').innerHTML = fList.map(reviewHTML).join('');
+        $('#fullCount').textContent = String(data.reviews.length);
+      }
+
+      function renderFaqs() {
+        $('#faqList').innerHTML = data.faqs.map(function (f, i) {
+          return '<div class="faq-item' + (i === 0 ? ' open' : '') + '">' +
+            '<button type="button" class="faq-q" aria-expanded="' + (i === 0 ? 'true' : 'false') + '">' +
+            '<span>' + esc(f.q) + '</span><span>' + (i === 0 ? '−' : '+') + '</span></button>' +
+            '<div class="faq-a">' + esc(f.a) + '</div></div>';
+        }).join('');
+      }
+
+      $('#faqList').addEventListener('click', function (e) {
+        var btn = e.target.closest('.faq-q');
+        if (!btn) return;
+        var item = btn.parentElement;
+        var open = !item.classList.contains('open');
+        $$('#faqList .faq-item').forEach(function (el) {
+          el.classList.remove('open');
+          var q = el.querySelector('.faq-q');
+          q.setAttribute('aria-expanded', 'false');
+          q.lastElementChild.textContent = '+';
+        });
+        if (open) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          btn.lastElementChild.textContent = '−';
+        }
+      });
+
+      function switchView(view, target) {
+        $('#landingView').classList.toggle('active', view === 'landing');
+        $('#reviewsFullView').classList.toggle('active', view === 'reviews');
+        $('#adminView').classList.toggle('active', view === 'admin');
+        document.body.classList.toggle('admin-mode', view === 'admin');
+        $('#mobileNav').classList.remove('open');
+        $('#menuToggle').setAttribute('aria-expanded', 'false');
+        if (view === 'admin') {
+          fillAdmin();
+          window.scrollTo(0, 0);
+        } else if (view === 'reviews') {
+          renderReviews();
+          window.scrollTo(0, 0);
+        } else if (target) {
+          setTimeout(function () {
+            var el = $(target);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 30);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      $$('.nav-go').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var h = a.getAttribute('href');
+          if (h && h.charAt(0) === '#') { e.preventDefault(); switchView('landing', h); }
+        });
+      });
+      $('#brandHome').addEventListener('click', function (e) { e.preventDefault(); switchView('landing'); });
+      $('#promoCtaLink').addEventListener('click', function (e) { e.preventDefault(); switchView('landing', '#calculator'); });
+      $('#closePromo').addEventListener('click', function () { $('#promoBar').classList.add('dismissed'); });
+      $('#menuToggle').addEventListener('click', function () {
+        var open = $('#mobileNav').classList.toggle('open');
+        $('#menuToggle').setAttribute('aria-expanded', String(open));
+      });
+      $('#moreReviewsBtn').addEventListener('click', function () { switchView('reviews'); });
+      $('#backFromReviews').addEventListener('click', function () { switchView('landing', '#reviews'); });
+      $('#reviewsToConsult').addEventListener('click', function () { switchView('landing', '#consult'); });
+      $('#openAdminBtn').addEventListener('click', function () { switchView('admin'); });
+      $('#openAdminMobile').addEventListener('click', function () { switchView('admin'); });
+      $('#openAdminFooter').addEventListener('click', function () { switchView('admin'); });
+      $('#adminBack').addEventListener('click', function () { switchView('landing'); });
+
+      window.addEventListener('scroll', function () {
+        $('#siteHeader').classList.toggle('scrolled', window.scrollY > 10);
+      }, { passive: true });
+
+      function tickCountdown() {
+        var now = new Date();
+        var end = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+        var diff = Math.max(0, end.getTime() - now.getTime());
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff / 3600000) % 24);
+        var m = Math.floor((diff / 60000) % 60);
+        var s = Math.floor((diff / 1000) % 60);
+        var p = function (v) { return (v < 10 ? '0' : '') + v; };
+        $('#countdownText').textContent = d + '일 ' + p(h) + ':' + p(m) + ':' + p(s) + ' 남음';
+      }
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      function calc() {
+        var keys = ['phone', 'internet', 'water'].filter(function (k) { return state[k]; });
+        var cnt = keys.length;
+        var base = 0;
+        if (state.phone) base += PRICES.phone * state.lines;
+        if (state.internet) base += PRICES.internet[state.speed];
+        if (state.water) base += PRICES.water;
+        var disc = 0, tier = '상품을 선택해 주세요', gift = '최소 1개 이상 선택 시 표시';
+        if (cnt === 1) {
+          disc = state.phone ? (state.lines - 1) * 5500 : 0;
+          tier = '단독 기본 혜택 티어';
+          gift = state.internet ? '최대 15~25만원 상당 지원 (예시)' : (state.water ? '초기 설치비 지원 안내 (예시)' : '맞춤 요금제·제휴 할인 안내 (예시)');
+        } else if (cnt === 2) {
+          disc = 11000 + (state.phone ? (state.lines - 1) * 5500 : 0);
+          tier = '2종 더블 결합 혜택 티어';
+          gift = '최대 32만원 상당 통합 지원 (예시)';
+        } else if (cnt === 3) {
+          disc = 21000 + (state.lines - 1) * 5500;
+          tier = '올인원 3종 최대 혜택 티어';
+          gift = '최대 47만원 상당 + 첫 달 요금 지원 대상';
+        }
+        return { keys: keys, cnt: cnt, base: base, disc: disc, final: Math.max(0, base - disc), yearly: disc * 12, tier: tier, gift: gift };
+      }
+
+      function syncUI() {
+        ['phone', 'internet', 'water'].forEach(function (k) {
+          var cap = k.charAt(0).toUpperCase() + k.slice(1);
+          var c = $('#calc' + cap), f = $('#form' + cap);
+          c.checked = state[k]; f.checked = state[k];
+          c.closest('.bundle-opt').classList.toggle('active', state[k]);
+          f.closest('.chk-pill').classList.toggle('checked', state[k]);
+        });
+
+        $('#phoneLinesGroup').classList.toggle('disabled', !state.phone);
+        $$('.line-block').forEach(function (b) {
+          var n = Number(b.getAttribute('data-line'));
+          var sel = state.phone && n <= state.lines;
+          b.disabled = !state.phone;
+          b.classList.toggle('selected', sel);
+          b.setAttribute('aria-pressed', String(sel));
+        });
+        $('#phoneLinesVal').textContent = state.phone ? state.lines + '회선' : '비활성';
+
+        $('#internetSpeedGroup').classList.toggle('disabled', !state.internet);
+        $$('.speed-btn').forEach(function (b) {
+          b.disabled = !state.internet;
+          b.classList.toggle('active', state.internet && b.getAttribute('data-speed') === state.speed);
+        });
+        $('#speedVal').textContent = state.internet ? (state.speed === '1000' ? '1G' : '500M') : '비활성';
+
+        var r = calc();
+        $('#resultTier').textContent = r.tier;
+        $('#baseTotal').textContent = won(r.base);
+        $('#monthlySave').textContent = r.disc > 0 ? '-' + won(r.disc) : '0원';
+        $('#yearlySave').textContent = '연 ' + won(r.yearly);
+        $('#finalTotal').textContent = won(r.final);
+        $('#giftTier').textContent = r.gift;
+        $('#calcWarn').classList.toggle('show', r.cnt === 0);
+
+        var lbl = { phone: '핸드폰', internet: '인터넷(·TV)', water: '정수기' };
+        if (r.cnt === 0) {
+          $('#sumItems').textContent = '선택된 상품 없음';
+          $('#sumBenefit').textContent = '최소 1개 이상 선택해 주세요.';
+        } else {
+          $('#sumItems').textContent = r.keys.map(function (k) { return k === 'phone' && state.lines > 1 ? lbl[k] + '(' + state.lines + '회선)' : lbl[k]; }).join(' · ');
+          $('#sumBenefit').textContent = r.disc > 0 ? '예상 월 ' + r.disc.toLocaleString('ko-KR') + '원 절감 · ' + r.tier : r.tier;
+        }
+        if (r.cnt > 0) $('#errProd').classList.remove('show');
+      }
+
+      ['phone', 'internet', 'water'].forEach(function (k) {
+        var cap = k.charAt(0).toUpperCase() + k.slice(1);
+        $('#calc' + cap).addEventListener('change', function (e) { state[k] = e.target.checked; syncUI(); });
+        $('#form' + cap).addEventListener('change', function (e) { state[k] = e.target.checked; syncUI(); });
+      });
+
+      $$('.line-block').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (!state.phone) return;
+          state.lines = Number(b.getAttribute('data-line')) || 1;
+          syncUI();
+        });
+      });
+      $$('.speed-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (!state.internet) return;
+          state.speed = b.getAttribute('data-speed');
+          syncUI();
+        });
+      });
+      $('#applyCalcBtn').addEventListener('click', function () {
+        if (!state.phone && !state.internet && !state.water) { toast('최소 1개 이상의 상품을 선택해 주세요.'); return; }
+        $('#consult').scrollIntoView({ behavior: 'smooth' });
+        toast('선택하신 구성이 상담 신청서에 반영되었습니다.');
+      });
+
+      $$('.prod-tab').forEach(function (b) {
+        b.addEventListener('click', function () {
+          $$('.prod-tab').forEach(function (x) { x.classList.toggle('active', x === b); });
+          var target = b.getAttribute('data-ptab') === 'table' ? '#prodTable' : '#prodCards';
+          $(target).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+      $$('.preselect-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var sel = b.getAttribute('data-sel');
+          if (sel === 'all') { state.phone = true; state.internet = true; state.water = true; toast('올인원 3종이 선택되었습니다.'); }
+          else { state[sel] = true; toast('선택하신 상품이 신청서에 반영되었습니다.'); }
+          syncUI();
+          $('#consultForm').style.display = 'block';
+          $('#submitSuccess').classList.remove('show');
+          $('#consult').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      $$('#homeFilters .filter-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.homeFilter = b.getAttribute('data-filter');
+          $$('#homeFilters .filter-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+          renderReviews();
+        });
+      });
+      $$('#fullFilters .filter-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.fullFilter = b.getAttribute('data-filter');
+          $$('#fullFilters .filter-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+          renderReviews();
+        });
+      });
+
+      function bindPhone(el) {
+        el.addEventListener('input', function () {
+          var d = el.value.replace(/\D/g, '').slice(0, 11);
+          el.value = d.length > 7 ? d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7) : (d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d);
+        });
+      }
+      bindPhone($('#userPhone'));
+      bindPhone($('#qPhone'));
+
+      $('#consultForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nEl = $('#userName'), pEl = $('#userPhone');
+        var name = nEl.value.trim(), phone = pEl.value.trim(), pd = phone.replace(/\D/g, '');
+        var ok = true;
+        if (name.length < 2) { nEl.classList.add('invalid'); $('#errName').classList.add('show'); ok = false; } else { nEl.classList.remove('invalid'); $('#errName').classList.remove('show'); }
+        if (pd.length < 10 || pd.indexOf('01') !== 0) { pEl.classList.add('invalid'); $('#errPhone').classList.add('show'); ok = false; } else { pEl.classList.remove('invalid'); $('#errPhone').classList.remove('show'); }
+        var r = calc();
+        if (r.cnt === 0) { $('#errProd').classList.add('show'); ok = false; } else { $('#errProd').classList.remove('show'); }
+        if (!$('#privacyOk').checked) { $('#errConsent').classList.add('show'); ok = false; } else { $('#errConsent').classList.remove('show'); }
+        if (!ok) { toast('필수 항목을 확인해 주세요.'); return; }
+        var names = { phone: '핸드폰(' + state.lines + '회선)', internet: '인터넷(·TV)', water: '정수기' };
+        $('#receiptBox').innerHTML =
+          '<div class="r-row"><span>신청자</span><strong>' + esc(name) + '</strong></div>' +
+          '<div class="r-row"><span>연락처</span><strong>' + esc(phone) + '</strong></div>' +
+          '<div class="r-row"><span>상품</span><strong>' + esc(r.keys.map(function (k) { return names[k]; }).join(', ')) + '</strong></div>' +
+          '<div class="r-row"><span>희망 시간</span><strong>' + esc($('#callTime').value) + '</strong></div>' +
+          '<div class="r-row"><span>예상 할인</span><strong style="color:#6d28d9">' + (r.disc > 0 ? '-' + won(r.disc) : '상담 시 안내') + '</strong></div>';
+        $('#consultForm').style.display = 'none';
+        $('#submitSuccess').classList.add('show');
+        toast('데모 상담 접수가 완료되었습니다.');
+      });
+      $('#resetFormBtn').addEventListener('click', function () {
+        $('#consultForm').reset();
+        state.phone = true; state.internet = true; state.water = true; state.lines = 1;
+        syncUI();
+        $('#consultForm').style.display = 'block';
+        $('#submitSuccess').classList.remove('show');
+      });
+
+      $('#quickForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nEl = $('#qName'), pEl = $('#qPhone');
+        var name = nEl.value.trim(), phone = pEl.value.trim(), pd = phone.replace(/\D/g, '');
+        var ok = true;
+        if (name.length < 2) { nEl.classList.add('invalid'); ok = false; } else { nEl.classList.remove('invalid'); }
+        if (pd.length < 10 || pd.indexOf('01') !== 0) { pEl.classList.add('invalid'); ok = false; } else { pEl.classList.remove('invalid'); }
+        if (!ok) { toast('이름(2자 이상)과 휴대폰 번호를 입력해 주세요.'); return; }
+        openModal('빠른 상담신청 완료 (데모)', '<p><strong>' + esc(name) + '</strong>님 (' + esc(phone) + ')의 상담신청이 시뮬레이션되었습니다.</p><p style="color:#6d28d9;font-weight:700;">※ 데모 화면으로 실제 서버 전송은 이루어지지 않습니다.</p>');
+        nEl.value = ''; pEl.value = '';
+        toast('빠른 상담신청이 시뮬레이션되었습니다.');
+      });
+
+      // Admin Page
+      $$('.a-tab').forEach(function (t) {
+        t.addEventListener('click', function () {
+          var id = t.getAttribute('data-atab');
+          $$('.a-tab').forEach(function (x) { x.classList.toggle('active', x === t); });
+          $$('.a-panel').forEach(function (p) { p.classList.toggle('active', p.id === 'apanel-' + id); });
+        });
+      });
+
+      function fillAdmin() {
+        $$('[data-edit]').forEach(function (el) {
+          var k = el.getAttribute('data-edit');
+          el.value = data.copy[k] != null ? data.copy[k] : '';
+        });
+        $('#adminRevList').innerHTML = data.reviews.map(function (r, i) {
+          return '<div class="a-subcard"><h4>후기 #' + (i + 1) + ' (' + esc(r.combo) + ')</h4>' +
+            '<div class="a-grid">' +
+            '<div class="a-field"><label>작성자</label><input class="f-input" data-ri="' + i + '" data-rk="name" value="' + esc(r.name) + '"></div>' +
+            '<div class="a-field"><label>지역/가구</label><input class="f-input" data-ri="' + i + '" data-rk="info" value="' + esc(r.info) + '"></div>' +
+            '<div class="a-field full"><label>내용</label><textarea class="f-area" data-ri="' + i + '" data-rk="quote">' + esc(r.quote) + '</textarea></div></div></div>';
+        }).join('');
+        $('#adminFaqList').innerHTML = data.faqs.map(function (f, i) {
+          return '<div class="a-subcard"><h4>FAQ #' + (i + 1) + '</h4>' +
+            '<div class="a-grid">' +
+            '<div class="a-field full"><label>질문</label><input class="f-input" data-fi="' + i + '" data-fk="q" value="' + esc(f.q) + '"></div>' +
+            '<div class="a-field full"><label>답변</label><textarea class="f-area" data-fi="' + i + '" data-fk="a">' + esc(f.a) + '</textarea></div></div></div>';
+        }).join('');
+      }
+
+      $('#adminSave').addEventListener('click', function () {
+        $$('[data-edit]').forEach(function (el) { data.copy[el.getAttribute('data-edit')] = el.value; });
+        $$('[data-ri]').forEach(function (el) { data.reviews[Number(el.getAttribute('data-ri'))][el.getAttribute('data-rk')] = el.value; });
+        $$('[data-fi]').forEach(function (el) { data.faqs[Number(el.getAttribute('data-fi'))][el.getAttribute('data-fk')] = el.value; });
+        safeSet(STORAGE_KEY, JSON.stringify(data));
+        applyCopy();
+        toast('변경사항이 저장 및 적용되었습니다.');
+      });
+
+      $('#adminReset').addEventListener('click', function () {
+        openConfirm('기본값으로 초기화할까요?', '수정하신 모든 문구, 후기, FAQ가 SaveMore 기본값으로 복원됩니다.', function () {
+          data = { copy: clone(DEFAULT_COPY), reviews: clone(DEFAULT_REVIEWS), faqs: clone(DEFAULT_FAQS) };
+          safeSet(STORAGE_KEY, JSON.stringify(data));
+          fillAdmin();
+          applyCopy();
+          toast('기본값으로 초기화되었습니다.');
+        });
+      });
+
+      // Modal
+      var modal = $('#infoModal');
+      function closeModal() { modal.classList.remove('open'); }
+      function openModal(title, html) {
+        $('#modalTitle').textContent = title;
+        $('#modalBody').innerHTML = html;
+        $('#modalActions').innerHTML = '<button type="button" class="btn btn-dark btn-full js-ok">확인</button>';
+        $('#modalActions .js-ok').addEventListener('click', closeModal);
+        modal.classList.add('open');
+      }
+      function openConfirm(title, msg, onYes) {
+        $('#modalTitle').textContent = title;
+        $('#modalBody').innerHTML = '<p>' + esc(msg) + '</p>';
+        $('#modalActions').innerHTML = '<button type="button" class="btn btn-secondary btn-full js-no">취소</button><button type="button" class="btn btn-primary btn-full js-yes">초기화</button>';
+        $('#modalActions .js-no').addEventListener('click', closeModal);
+        $('#modalActions .js-yes').addEventListener('click', function () { closeModal(); onYes(); });
+        modal.classList.add('open');
+      }
+      var MODALS = {
+        privacy: { t: '개인정보 수집·이용 안내 (데모)', h: '<p>이름, 휴대폰 번호, 관심 상품은 데모 시뮬레이션용이며 외부 서버로 전송되지 않습니다.</p>' },
+        terms: { t: '이용약관 (데모)', h: '<p>본 페이지는 SaveMore 통합 가입 데모 랜딩페이지입니다. 모든 요금·혜택은 예시 데이터입니다.</p>' },
+        notice: { t: '제휴·혜택 유의사항 (데모)', h: '<p>실제 요금과 사은품은 통신사·렌탈사 공식 약정 정책에 따라 달라질 수 있습니다.</p>' }
+      };
+      $$('[data-modal]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var m = MODALS[el.getAttribute('data-modal')];
+          if (m) openModal(m.t, m.h);
+        });
+      });
+      $('#modalClose').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+      try {
+        applyCopy();
+        syncUI();
+      } catch (err) {
+        if (window.console && console.error) console.error(err);
+      }
+    })();
+  </script>
+</body>
+</html>
