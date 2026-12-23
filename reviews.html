@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SaveMore | 고객 후기 · 관리</title>
-  <meta name="description" content="인터넷, IPTV, 정수기 실제 이용 고객 후기 모아보기 및 후기 등록·수정·메인 노출 관리 페이지.">
+  <title>SaveMore | 후기 예시</title>
+  <meta name="description" content="인터넷, IPTV, 정수기 후기 예시 페이지입니다.">
   <style>
     :root {
       --primary: #6D28D9;
@@ -455,11 +455,11 @@
     <div class="container hero-top">
       <div>
         <span class="eyebrow">SaveMore Reviews &amp; Management</span>
-        <h1>고객 후기 모아보기 · 관리</h1>
-        <p>인터넷 · IPTV · 정수기 이용 후기를 카테고리별로 확인하고, 직접 등록·수정·메인 노출 여부를 관리하세요.</p>
+        <h1>후기 예시 모아보기</h1>
+        <p>아래 후기는 화면 구성을 보여주기 위한 예시이며 실제 고객 후기가 아닙니다.</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary" id="toggleManageBtn">후기 관리 열기</button>
+        
       </div>
     </div>
   </section>
@@ -470,7 +470,7 @@
       <div class="stat-card">
         <div class="stat-label">전체 후기</div>
         <div class="stat-value" id="statTotal">0건</div>
-        <div class="stat-sub">로컬 저장 기준 실시간 반영</div>
+        <div class="stat-sub">예시 데이터</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">평균 평점</div>
@@ -478,9 +478,9 @@
         <div class="stat-sub" id="statStars">★★★★★</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">메인 노출 후기</div>
+        <div class="stat-label">메인 화면 후기</div>
         <div class="stat-value" id="statFeatured">0건</div>
-        <div class="stat-sub">index.html 상단 최대 6건 노출</div>
+        <div class="stat-sub">첫 화면에 최대 6건</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">카테고리 분포</div>
@@ -489,91 +489,6 @@
     </div>
 
     <div class="toast" id="toastMsg" role="status"></div>
-
-    <!-- Management Panel -->
-    <section class="manage-panel" id="managePanel" aria-label="후기 관리 패널">
-      <div class="manage-head">
-        <h2 id="formModeTitle">새 후기 등록</h2>
-        <button type="button" class="btn btn-ghost btn-sm" id="resetDefaultBtn">기본 후기로 초기화</button>
-      </div>
-
-      <div class="sync-notice">
-        <strong>저장 안내:</strong> 브라우저에서 등록·수정·삭제한 후기는 <code>localStorage</code>(<code>savemore_shared_reviews_v1</code>)에 즉시 저장되어 같은 브라우저의 <strong>index.html</strong> 메인 화면에 실시간 반영됩니다. 모든 방문자에게 영구 반영하려면 아래 <strong>reviews-data.js 다운로드</strong> 버튼으로 파일을 받아 GitHub 저장소에 덮어쓰기 업로드하세요.
-      </div>
-
-      <form id="reviewForm">
-        <input type="hidden" id="editReviewId">
-        <div class="form-grid">
-          <div class="field">
-            <label for="revName">작성자명 *</label>
-            <input type="text" id="revName" placeholder="예: 김민지" required>
-          </div>
-          <div class="field">
-            <label for="revInfo">지역 · 가구정보</label>
-            <input type="text" id="revInfo" placeholder="예: 경기 김포시 · 3인 가족">
-          </div>
-          <div class="field">
-            <label for="revCategory">카테고리 *</label>
-            <select id="revCategory">
-              <option value="올인원 결합">올인원 결합</option>
-              <option value="인터넷+IPTV">인터넷+IPTV</option>
-              <option value="정수기">정수기</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="field">
-            <label for="revCombo">이용 상품/조합명 *</label>
-            <input type="text" id="revCombo" placeholder="예: SK브로드밴드 500M + B tv 이코노미" required>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div class="field">
-              <label for="revRating">평점</label>
-              <select id="revRating">
-                <option value="5">5점 (★★★★★)</option>
-                <option value="4">4점 (★★★★☆)</option>
-                <option value="3">3점 (★★★☆☆)</option>
-                <option value="2">2점 (★★☆☆☆)</option>
-                <option value="1">1점 (★☆☆☆☆)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="revDate">작성일</label>
-              <input type="date" id="revDate">
-            </div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="revQuote">후기 내용 *</label>
-          <textarea id="revQuote" rows="3" placeholder="설치 경험, 요금 만족도, 상담 친절도 등을 입력해 주세요." required></textarea>
-        </div>
-
-        <div class="manage-actions">
-          <label class="checkbox-line">
-            <input type="checkbox" id="revFeatured" checked>
-            메인 페이지(index.html)에 노출하기
-          </label>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn btn-ghost" id="cancelEditBtn" style="display:none;">수정 취소</button>
-            <button type="submit" class="btn btn-primary" id="submitReviewBtn">후기 등록하기</button>
-          </div>
-        </div>
-      </form>
-
-      <div class="github-sync-box">
-        <div>
-          <strong style="font-size:14px;">GitHub Pages 영구 반영 도우미</strong>
-          <p style="font-size:12.5px; color:var(--muted);">현재 후기 목록을 <code>reviews-data.js</code> 파일이나 JSON으로 내보냅니다.</p>
-        </div>
-        <div class="sync-btns">
-          <button type="button" class="btn btn-primary btn-sm" id="downloadJsBtn">reviews-data.js 다운로드</button>
-          <button type="button" class="btn btn-outline btn-sm" id="copyJsBtn">JS 코드 복사</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="copyJsonBtn">JSON 복사</button>
-        </div>
-      </div>
-    </section>
 
     <!-- Browse Toolbar -->
     <div class="toolbar">
@@ -588,7 +503,7 @@
         <select id="sortSelect" aria-label="정렬 기준">
           <option value="newest">최신순</option>
           <option value="rating">평점 높은순</option>
-          <option value="featured">메인 노출 우선</option>
+          
         </select>
       </div>
     </div>
@@ -601,12 +516,12 @@
     <div class="container footer-inner">
       <div>
         <strong style="color:#FFFFFF; font-size:16px;">SaveMore</strong>
-        <p style="color:#9CA3AF; margin-top:6px;">인터넷 · IPTV · 정수기 올인원 결합 절약 센터</p>
+        <p style="color:#9CA3AF; margin-top:6px;">인터넷 · IPTV · 정수기 올인원 결합 절약 센터<br>상호 SaveMore · 사업자등록번호 000-00-00000 (샘플) · 전화 02-0000-0000 (샘플)</p>
       </div>
       <div class="footer-nav">
         <a href="index.html">홈</a>
         <a href="internet.html">인터넷·IPTV 비교</a>
-        <a href="reviews.html">고객 후기·관리</a>
+        <a href="reviews.html">후기 예시</a>
         <a href="index.html#consult">상담 신청</a>
       </div>
     </div>
@@ -721,7 +636,7 @@
                 '<div class="review-top">' +
                   '<div class="badge-group">' +
                     '<span class="badge">' + api.escapeHTML(r.category) + '</span>' +
-                    (r.featured ? '<span class="badge badge-featured">메인 노출</span>' : '') +
+                    
                   '</div>' +
                   '<span class="stars" aria-label="별점 ' + r.rating + '점">' + api.formatStars(r.rating) + '</span>' +
                 '</div>' +
@@ -792,17 +707,7 @@
           }
 
           reviews = api.load();
-          document.getElementById("revDate").value = new Date().toISOString().slice(0, 10);
-          refreshAll();
-
-          var toggleManageBtn = document.getElementById("toggleManageBtn");
-          var managePanel = document.getElementById("managePanel");
-          toggleManageBtn.addEventListener("click", function () {
-            isManaging = !isManaging;
-            managePanel.classList.toggle("is-open", isManaging);
-            document.body.classList.toggle("is-managing", isManaging);
-            toggleManageBtn.textContent = isManaging ? "후기 관리 닫기" : "후기 관리 열기";
-          });
+                    refreshAll();
 
           document.querySelectorAll(".chip").forEach(function (chip) {
             chip.addEventListener("click", function () {
@@ -824,95 +729,7 @@
             renderReviews();
           });
 
-          document.getElementById("reviewForm").addEventListener("submit", function (e) {
-            e.preventDefault();
-            var editId = document.getElementById("editReviewId").value;
-            var payload = {
-              id: editId || ("rev-" + Date.now()),
-              name: document.getElementById("revName").value.trim(),
-              info: document.getElementById("revInfo").value.trim() || "인증 고객",
-              category: document.getElementById("revCategory").value,
-              combo: document.getElementById("revCombo").value.trim(),
-              rating: Number(document.getElementById("revRating").value) || 5,
-              date: document.getElementById("revDate").value || new Date().toISOString().slice(0, 10),
-              quote: document.getElementById("revQuote").value.trim(),
-              featured: document.getElementById("revFeatured").checked
-            };
-
-            if (editId) {
-              reviews = reviews.map(function (r) { return r.id === editId ? payload : r; });
-              showToast("후기가 수정되어 localStorage에 저장되었습니다.");
-            } else {
-              reviews.unshift(payload);
-              showToast("새 후기가 등록되어 localStorage에 저장되었습니다.");
-            }
-
-            api.save(reviews);
-            clearForm();
-            refreshAll();
-          });
-
-          document.getElementById("cancelEditBtn").addEventListener("click", clearForm);
-
-          document.getElementById("reviewsGrid").addEventListener("click", function (e) {
-            var btn = e.target.closest("button[data-action]");
-            if (!btn) return;
-            var action = btn.getAttribute("data-action");
-            var id = btn.getAttribute("data-id");
-
-            if (action === "toggle-featured") {
-              reviews = reviews.map(function (r) {
-                return r.id === id ? Object.assign({}, r, { featured: !r.featured }) : r;
-              });
-              api.save(reviews);
-              refreshAll();
-              showToast("메인 노출 상태가 변경되었습니다.");
-            } else if (action === "edit") {
-              loadIntoForm(id);
-            } else if (action === "delete") {
-              if (!window.confirm("이 후기를 삭제하시겠습니까?")) return;
-              reviews = reviews.filter(function (r) { return r.id !== id; });
-              api.save(reviews);
-              if (document.getElementById("editReviewId").value === id) clearForm();
-              refreshAll();
-              showToast("후기가 삭제되었습니다.");
-            }
-          });
-
-          document.getElementById("resetDefaultBtn").addEventListener("click", function () {
-            if (!window.confirm("브라우저에 저장된 변경사항을 지우고 기본 후기로 복원하시겠습니까?")) return;
-            reviews = api.reset();
-            clearForm();
-            refreshAll();
-            showToast("기본 후기 목록으로 복원되었습니다.");
-          });
-
-          document.getElementById("downloadJsBtn").addEventListener("click", function () {
-            try {
-              var jsText = api.exportJS(reviews);
-              var blob = new Blob([jsText], { type: "application/javascript;charset=utf-8" });
-              var url = URL.createObjectURL(blob);
-              var a = document.createElement("a");
-              a.href = url;
-              a.download = "reviews-data.js";
-              document.body.appendChild(a);
-              a.click();
-              document.body.removeChild(a);
-              setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-              showToast("reviews-data.js 파일 다운로드를 시작했습니다.");
-            } catch (err) {
-              showToast("파일 다운로드 중 오류가 발생했습니다. JS 코드 복사를 이용해 주세요.");
-            }
-          });
-
-          document.getElementById("copyJsBtn").addEventListener("click", function () {
-            copyText(api.exportJS(reviews), "reviews-data.js 전체 코드가 클립보드에 복사되었습니다.");
-          });
-
-          document.getElementById("copyJsonBtn").addEventListener("click", function () {
-            copyText(api.exportJSON(reviews), "후기 JSON 데이터가 클립보드에 복사되었습니다.");
-          });
-        } catch (err) {
+          } catch (err) {
           if (window.console && console.error) {
             console.error("SaveMore reviews init error:", err);
           }
@@ -926,5 +743,6 @@
       }
     })();
   </script>
+<script src="menu.js"></script>
 </body>
 </html>

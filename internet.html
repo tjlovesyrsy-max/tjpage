@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SaveMore | 인터넷 · IPTV 통신사별 상세 요금 비교</title>
-  <meta name="description" content="SK브로드밴드, KT, LG U+, KT 스카이라이프 인터넷 및 IPTV 요금·사은품·공유기·셋톱박스 임대료 비교 계산기.">
+  <meta name="description" content="SK브로드밴드, KT, LG U+, KT 스카이라이프, LG헬로비전 인터넷 및 IPTV 요금·사은품·공유기·셋톱박스 임대료 비교 계산기.">
   <style>
     :root {
       --primary: #6D28D9;
@@ -145,13 +145,13 @@
     .page-hero p {
       color: var(--ink-secondary);
       font-size: 15.5px;
-      max-width: 720px;
+      max-width: 760px;
     }
 
     /* Carrier Tabs */
     .carrier-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 10px;
       margin: 28px 0 22px;
     }
@@ -159,14 +159,14 @@
       background: #FFFFFF;
       border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 14px 12px;
+      padding: 14px 10px;
       text-align: center;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .carrier-tab:hover { border-color: var(--primary-light); transform: translateY(-1px); }
-    .carrier-tab strong { display: block; font-size: 15px; color: var(--ink); }
-    .carrier-tab span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .carrier-tab strong { display: block; font-size: 14.5px; color: var(--ink); }
+    .carrier-tab span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .carrier-tab.is-active {
       border-color: var(--primary);
       background: var(--primary-soft);
@@ -364,7 +364,7 @@
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
     }
-    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
     th, td {
       padding: 13px 14px;
       text-align: left;
@@ -400,7 +400,7 @@
       padding: 14px 18px;
       font-size: 13px;
       color: var(--ink-secondary);
-      line-height: 1.65;
+      line-height: 1.68;
     }
 
     /* Footer */
@@ -421,6 +421,9 @@
     .footer-nav { display: flex; gap: 16px; flex-wrap: wrap; }
     .footer-nav a:hover { color: #FFFFFF; }
 
+    @media (max-width: 960px) {
+      .carrier-tabs { grid-template-columns: repeat(3, 1fr); }
+    }
     @media (max-width: 900px) {
       .config-grid { grid-template-columns: 1fr; }
       .summary-card { position: static; }
@@ -454,7 +457,7 @@
     <div class="container">
       <span class="eyebrow">통신사별 인터넷 · IPTV 요금 시뮬레이터</span>
       <h1>인터넷 · IPTV 상세 요금 &amp; 사은품 비교</h1>
-      <p>원하시는 통신사를 먼저 선택하시면 SK브로드밴드, KT, LG U+, KT 스카이라이프의 속도별 기본요금과 IPTV 결합 요금, 공유기·셋톱박스 임대료, 사은품 범위를 직접 조합해 보실 수 있습니다.</p>
+      <p>원하시는 통신사를 먼저 선택하시면 SK브로드밴드, KT, LG U+, KT 스카이라이프, LG헬로비전의 속도별 기본요금과 IPTV 결합 요금, 공유기·셋톱박스 임대료, 사은품 범위를 직접 조합해 보실 수 있습니다.</p>
     </div>
   </section>
 
@@ -467,7 +470,7 @@
       </button>
       <button type="button" class="carrier-tab" data-carrier="kt" role="tab" aria-selected="false">
         <strong>KT</strong>
-        <span>최대 45만 원+ · 최다 236ch</span>
+        <span>최대 45만 원+ · 기본형 236ch</span>
       </button>
       <button type="button" class="carrier-tab" data-carrier="lg" role="tab" aria-selected="false">
         <strong>LG U+</strong>
@@ -476,6 +479,10 @@
       <button type="button" class="carrier-tab" data-carrier="skylife" role="tab" aria-selected="false">
         <strong>KT 스카이라이프</strong>
         <span>알뜰 인터넷 · KT망 사용</span>
+      </button>
+      <button type="button" class="carrier-tab" data-carrier="hellovision" role="tab" aria-selected="false">
+        <strong>LG헬로비전</strong>
+        <span>일부 지역 · 최대 40만 원</span>
       </button>
     </div>
 
@@ -606,7 +613,7 @@
 
     <!-- Full Comparison Table -->
     <section class="section">
-      <h2>4개 통신사 한눈에 비교표 (3년 약정 기준)</h2>
+      <h2>5개 통신사 한눈에 비교표 (3년 약정 기준)</h2>
       <p class="sub">현재 선택하신 통신사 행이 보라색으로 강조됩니다. 정책 및 가입 시점에 따라 금액과 혜택은 변동될 수 있습니다.</p>
 
       <div class="table-wrap">
@@ -626,8 +633,8 @@
       </div>
 
       <div class="disclaimer-box">
-        <strong>요금 및 설치 안내</strong><br>
-        본 페이지의 월 요금, 채널 수, 공유기·셋톱박스 임대료, 설치비 및 사은품 범위는 3년 약정·부가세(VAT) 포함 기준의 참고 안내 수치입니다. KT 스카이라이프의 경우 제휴 단독 할인 및 요금할인형(사은품 미수령) 등 선택지, 200M 속도 상품에 따라 실제 금액이 달라질 수 있으며, 평일 저녁(18시 이후)·주말 설치 시 할증 설치비가 부과됩니다.
+        <strong>요금 · 사은품 · 설치 안내</strong><br>
+        본 페이지의 월 요금, 채널 수, 공유기·셋톱박스 임대료, 설치비 및 사은품 범위는 3년 약정·부가세(VAT) 포함 기준의 참고 안내 수치입니다. 인터넷 가입 사은품은 경품고시제 법정 상한 기준 내에서 지급되며, 중도 해지 시 잔여 약정 위약금 및 사은품 반환 조건이 발생할 수 있습니다. KT 스카이라이프 표기 금액은 Wi-Fi(500M 이상 무료)·셋톱박스 임대료가 포함된 사은품형 기준(요금할인형·200M 별도 선택 가능)이며, LG헬로비전은 수도권 일부(양천·은평·김포·부천·의정부 등) 및 권역별 설치 가능 지역 확인이 필요합니다. 제휴카드(전월 실적 조건 충족 시 월 1만~2.5만 원 수준) 추가 할인은 별도 적용됩니다.
       </div>
     </section>
   </main>
@@ -636,12 +643,12 @@
     <div class="container footer-inner">
       <div>
         <strong style="color:#FFFFFF; font-size:16px;">SaveMore</strong>
-        <p style="color:#9CA3AF; margin-top:6px;">인터넷 · IPTV · 정수기 올인원 결합 절약 센터</p>
+        <p style="color:#9CA3AF; margin-top:6px;">인터넷 · IPTV · 정수기 올인원 결합 절약 센터<br>상호 SaveMore · 사업자등록번호 000-00-00000 (샘플) · 전화 02-0000-0000 (샘플)</p>
       </div>
       <div class="footer-nav">
         <a href="index.html">홈</a>
         <a href="internet.html">인터넷·IPTV 비교</a>
-        <a href="reviews.html">고객 후기·관리</a>
+        <a href="reviews.html">후기 예시</a>
         <a href="index.html#consult">상담 신청</a>
       </div>
     </div>
@@ -681,7 +688,7 @@
             { id: "soundmax", label: "사운드 맥스 (월 8,800원)", fee: 8800 }
           ],
           installText: "설치비 참고 (인터넷+TV 1대): 평일 56,100원 / 주말·야간 70,125원",
-          tip: "100M+B tv 이코노미 결합 기준 월 34,100원으로 통신 3사 중 기본 진입 가격이 낮은 편이며, 1G 결합 시 최대 52만 원 + @ 사은품 범위로 안내됩니다."
+          tip: "100M+B tv 이코노미 결합 기준 월 34,100원(스탠다드 37,400원, All 40,700원)으로 통신 3사 중 기본 진입 가격이 낮은 편이며, 1G 결합 시 최대 52만 원 + @ 사은품 범위로 안내됩니다."
         },
         kt: {
           name: "KT",
@@ -745,31 +752,63 @@
         },
         skylife: {
           name: "KT 스카이라이프",
-          solo: { "100": 24200, "500": 30800, "1000": 36300 },
+          // Base fees exclude equipment so simulator adds Wi-Fi/set-top once (matching exact included totals below)
+          solo: { "100": 22000, "500": 29700, "1000": 35200 },
+          soloDisplay: { "100": 23100, "500": 29700, "1000": 35200 },
           soloGift: { "100": 100000, "500": 140000, "1000": 150000 },
           tv: {
             basic: {
-              label: "ipit TV 베이직 (194ch)",
-              short: "ipit 베이직 · 194ch",
-              prices: { "100": 30800, "500": 37400, "1000": 42900 }
+              label: "IPTV 베이직 (196ch)",
+              short: "베이직 · 196ch",
+              prices: { "100": 27500, "500": 34100, "1000": 39600 },
+              displayPrices: { "100": 31900, "500": 37400, "1000": 42900 }
             },
             premium: {
-              label: "ipit TV 플러스 (209ch)",
-              short: "ipit 플러스 · 209ch",
-              prices: { "100": 31900, "500": 38500, "1000": 44000 }
+              label: "IPTV 플러스 (209ch)",
+              short: "플러스 · 209ch",
+              prices: { "100": 28600, "500": 35200, "1000": 40700 },
+              displayPrices: { "100": 33000, "500": 38500, "1000": 44000 }
             }
           },
           tvGift: { "100": 350000, "500": 420000, "1000": 480000 },
-          basicChannels: "194채널",
+          basicChannels: "196채널",
           routers: [
-            { id: "none", label: "임대 안 함 / 500M 이상 무료 (0원)", fee: function () { return 0; } },
-            { id: "basic", label: "100M 공유기 임대 시 (+1,100원)", fee: function (sp) { return sp === "100" ? 1100 : 0; } }
+            { id: "standard", label: "Sky GiGA WiFi (100M +1,100원 / 500M·1G 무료)", fee: function (sp) { return sp === "100" ? 1100 : 0; } },
+            { id: "none", label: "임대 안 함 (개인 보유 · 0원)", fee: function () { return 0; } }
           ],
           settops: [
             { id: "genieA", label: "지니TV 셋톱박스 A (월 3,300원)", fee: 3300 }
           ],
-          installText: "설치비 참고 (결합 기준): 평일/주말 48,500원",
-          tip: "KT 망을 그대로 사용하는 알뜰 인터넷 상품으로 월 요금 부담이 낮습니다. 사은품형 외에 월 요금을 더 낮추는 요금할인형과 200M 속도도 선택할 수 있습니다."
+          installText: "설치비 참고: 단독 평일 36,000원(주말 45,000원) / 결합 평일·주말 48,500원 / TV추가 +10,000원/대",
+          tip: "KT 망을 그대로 사용하는 알뜰 인터넷 상품입니다. 비교표 금액은 Wi-Fi(500M 이상 무료)·셋톱박스(3,300원) 포함 기준이며, 200M 속도나 사은품 대신 월 요금을 낮추는 요금할인형(단독 17,600~25,300원 / 결합 23,100~30,800원)도 선택할 수 있습니다."
+        },
+        hellovision: {
+          name: "LG헬로비전",
+          solo: { "100": 21890, "500": 31460, "1000": 33000 },
+          soloGift: { "100": 130000, "500": 180000, "1000": 200000 },
+          tv: {
+            basic: {
+              label: "UHD 이코노미 (109ch)",
+              short: "이코노미 · 109ch",
+              prices: { "100": 32830, "500": 40590, "1000": 41800 }
+            },
+            premium: {
+              label: "UHD 뉴베이직 (245ch)",
+              short: "뉴베이직 · 245ch",
+              prices: { "100": 35030, "500": 42790, "1000": 44000 }
+            }
+          },
+          tvGift: { "100": 300000, "500": 350000, "1000": 400000 },
+          basicChannels: "109채널",
+          routers: [
+            { id: "included", label: "기본 제공 와이파이 공유기 (0원)", fee: function () { return 0; } }
+          ],
+          settops: [
+            { id: "uhd", label: "UHD 셋톱박스 (3/4년 약정 월 4,400원)", fee: 4400 },
+            { id: "hd", label: "HD 셋톱박스 (3/4년 약정 월 2,200원)", fee: 2200 }
+          ],
+          installText: "설치비 참고: 단독 36,300원 / TV단독 22,000원 / 인터넷+TV 56,100원 / TV추가 +22,000원/대",
+          tip: "지역 케이블 기반 알뜰 인터넷으로 기본 공유기가 무료 제공되며 모바일 1대 결합 시 추가 할인이 가능합니다. 수도권(서울 양천·은평, 경기 김포·부천·의정부 등) 및 권역별 설치 가능 지역 확인이 필요합니다."
         }
       };
 
@@ -872,12 +911,14 @@
         tbody.innerHTML = Object.keys(CARRIERS).map(function (key) {
           var c = CARRIERS[key];
           var cls = key === state.carrier ? ' class="is-selected"' : "";
+          var soloRef = c.soloDisplay || c.solo;
+          var basicRef = c.tv.basic.displayPrices || c.tv.basic.prices;
           return (
             "<tr" + cls + ">" +
               "<td>" + c.name + (key === state.carrier ? ' <span class="badge-soft">선택됨</span>' : "") + "</td>" +
-              "<td>" + formatWon(c.solo["100"]) + " / " + formatWon(c.solo["500"]) + " / " + formatWon(c.solo["1000"]) + "원</td>" +
+              "<td>" + formatWon(soloRef["100"]) + " / " + formatWon(soloRef["500"]) + " / " + formatWon(soloRef["1000"]) + "원</td>" +
               "<td>" + Math.round(c.soloGift["100"] / 10000) + "~" + Math.round(c.soloGift["1000"] / 10000) + "만 원+</td>" +
-              "<td>" + formatWon(c.tv.basic.prices["100"]) + " / " + formatWon(c.tv.basic.prices["500"]) + " / " + formatWon(c.tv.basic.prices["1000"]) + "원</td>" +
+              "<td>" + formatWon(basicRef["100"]) + " / " + formatWon(basicRef["500"]) + " / " + formatWon(basicRef["1000"]) + "원</td>" +
               "<td>" + c.basicChannels + "</td>" +
               "<td><strong>" + Math.round(c.tvGift["100"] / 10000) + "~" + Math.round(c.tvGift["1000"] / 10000) + "만 원+</strong></td>" +
             "</tr>"
@@ -1019,6 +1060,9 @@
             }
           });
 
+          var q = new URLSearchParams(location.search);
+          if (/^(100|500|1000)$/.test(q.get("s"))) state.speed = q.get("s");
+          if (/^(none|basic|premium)$/.test(q.get("t"))) state.iptv = q.get("t");
           syncOptionDropdowns();
           render();
         } catch (err) {
@@ -1035,5 +1079,6 @@
       }
     })();
   </script>
+<script src="menu.js"></script>
 </body>
 </html>

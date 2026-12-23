@@ -22,7 +22,7 @@
       name: "박준호",
       info: "서울 마포구 · 2인 신혼부부",
       combo: "SK브로드밴드 500M + B tv 이코노미",
-      quote: "아정당 기준 요금표랑 꼼꼼히 비교해보고 상담받았는데 숨은 조건 없이 깔끔하게 설명해주셨어요. 평일 오전 설치로 빠르게 끝났고 사은품 안내도 투명했습니다.",
+      quote: "요금표를 꼼꼼히 비교해보고 상담받았는데 숨은 조건 없이 깔끔하게 설명해주셨어요. 평일 오전 설치로 빠르게 끝났고 사은품 안내도 투명했습니다.",
       date: "2026-12-14",
       featured: true
     },
@@ -132,11 +132,11 @@
 
   function load() {
     try {
-      if (!global.localStorage) return cloneList(DEFAULT_REVIEWS);
+      if (!global.SAVEMORE_ADMIN || !global.localStorage) return cloneList(DEFAULT_REVIEWS);
       var raw = global.localStorage.getItem(STORAGE_KEY);
       if (!raw) return cloneList(DEFAULT_REVIEWS);
       var parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed) || parsed.length === 0) {
+      if (!Array.isArray(parsed)) {
         return cloneList(DEFAULT_REVIEWS);
       }
       return parsed.map(sanitizeReview);
@@ -172,9 +172,7 @@
     var featured = list.filter(function (r) {
       return Boolean(r.featured);
     });
-    if (featured.length === 0) {
-      featured = list.slice(0, limit || 3);
-    }
+    
     if (typeof limit === "number" && limit > 0) {
       return featured.slice(0, limit);
     }
