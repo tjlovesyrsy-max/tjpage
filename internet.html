@@ -218,7 +218,45 @@
     @media (max-width: 640px) {
       .option-grid, .option-grid.cols-4, .option-grid.cols-5 { grid-template-columns: repeat(2, 1fr); }
       .option-grid.cols-2 { grid-template-columns: 1fr; }
-      .page-hero h1 { font-size: 24px; }
+      .page-hero h1 { font-size: clamp(21px, 6.2vw, 24px); }
+    }
+
+    /* Mobile Typography & Single-Line Button Polish */
+    body, h1, h2, h3, h4, p, li, .promo-bar, .eyebrow, .c-tag, .pill-soft, .review-badge,
+    .badge, .step-hint, .sum-note, .result-note, .field-hint, .tip-box, .lock-banner,
+    .faq-q, .faq-a, .card, .step-card, .carrier-card, .review-card, .stat-card, .metric-box {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .btn, .btn-sm, .btn-lg, .chip, .tab-btn, .seg-btn, .mode-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .btn { padding: 10px 14px; font-size: 13.5px; }
+      .btn-lg { padding: 12px 16px; font-size: 14px; }
+      .btn-sm { padding: 7px 11px; font-size: 12.5px; }
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 8px; }
+      .hero-cta .btn { flex: 1 1 auto; }
+      .fixed-bar-inner { gap: 8px; }
+      .fixed-bar-text strong { font-size: 13.5px; }
+      .chip { padding: 7px 11px; font-size: 12.5px; }
+    }
+    @media (max-width: 420px) {
+      .btn { padding: 9px 12px; font-size: 13px; }
+      .btn-lg { padding: 11px 14px; font-size: 13.5px; }
+      .btn-sm { padding: 6px 10px; font-size: 12px; }
+      .hero-cta { flex-direction: column; }
+      .hero-cta .btn { width: 100%; }
+      .fixed-bar-text strong { font-size: 12.5px; }
+      .carrier-tab { padding: 11px 8px; }
+      .carrier-tab strong { font-size: 13.5px; }
+      .carrier-tab span { font-size: 11px; }
+      .pick-btn { padding: 10px 8px; }
+      .pick-btn strong { font-size: 13px; }
+      .opt-card { padding: 12px 10px; }
+      .opt-card strong { font-size: 13.5px; }
     }
   </style>
 </head>
@@ -235,7 +273,6 @@
         <a href="reviews.html">후기 예시</a>
         <a href="index.html#consult">상담신청</a>
       </nav>
-      <a href="index.html#consult" class="btn btn-primary btn-sm">상담신청</a>
     </div>
   </header>
 
