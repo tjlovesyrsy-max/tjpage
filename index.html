@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>SaveMore | 초고속 인터넷 비교 · 사은품 절약 센터</title>
   <meta name="description" content="SK브로드밴드, KT, LG U+, KT 스카이라이프, LG헬로비전 초고속 인터넷 요금·사은품·공유기 조건을 한눈에 비교하고 무료 상담을 신청하세요.">
   <style>
@@ -334,11 +334,89 @@
       .opt-card { padding: 12px 10px; }
       .opt-card strong { font-size: 13.5px; }
     }
+
+    /* Single-line Promo Bar on Mobile */
+    .promo-bar {
+      flex-wrap: nowrap !important;
+      white-space: nowrap;
+      overflow: hidden;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+    }
+    .promo-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .promo-close {
+      flex-shrink: 0;
+    }
+    @media (max-width: 600px) {
+      .promo-bar {
+        font-size: 11.5px;
+        gap: 6px;
+        padding: 8px 10px;
+      }
+      .promo-close {
+        width: 20px;
+        height: 20px;
+        font-size: 11px;
+      }
+    }
+
+    /* Cross-Browser Compatibility (Samsung Internet / iOS Safari / Chrome) */
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+    body {
+      overflow-x: clip;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+    .meta-pair {
+      display: inline-block;
+      white-space: nowrap;
+      margin-right: 10px;
+    }
+    button, a.btn, input, select, textarea {
+      -webkit-tap-highlight-color: rgba(109, 40, 217, 0.12);
+      touch-action: manipulation;
+    }
+    select, input[type="text"], input[type="tel"], input[type="search"], textarea {
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 10px;
+    }
+    select {
+      padding-right: 32px !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235B21B6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 12px 12px;
+    }
+    .site-header {
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .fixed-bar {
+      -webkit-backdrop-filter: blur(10px);
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+    .hero-grid > *, .calc-wrap > *, .config-grid > *, .footer-inner > *, .fixed-bar-text {
+      min-width: 0;
+    }
+    @media (max-width: 768px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="promo-bar" id="promoBar">
-    <span>통신 8사 초고속 인터넷 단독 요금 · 사은품 비교 — 숨은 조건 없이 투명하게 확인하세요</span>
+    <span class="promo-text" id="promoText">통신 8사 인터넷 단독 요금 · 사은품 한눈에 비교</span>
     <button type="button" class="promo-close" id="promoClose" aria-label="안내 닫기">×</button>
   </div>
 
@@ -847,7 +925,7 @@
         <div class="footer-meta">
           초고속 인터넷 비교 · 사은품 절약 센터<br>
           안내되는 요금 및 사은품 수치는 공개 자료 기반 참고용이며, 실제 조건은 상담 시 최종 확정됩니다.<br>
-          상호 SaveMore · 사업자등록번호 000-00-00000 (샘플) · 전화 02-0000-0000 (샘플)
+          <span class="meta-pair">상호 SaveMore</span><span class="meta-pair">사업자등록번호 000-00-00000 (샘플)</span><span class="meta-pair">전화 02-0000-0000 (샘플)</span>
         </div>
       </div>
       <div class="footer-nav">
