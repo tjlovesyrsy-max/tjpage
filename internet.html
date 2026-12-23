@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SaveMore | 초고속 인터넷 통신사별 상세 요금 비교</title>
-  <meta name="description" content="SK브로드밴드, KT, LG U+, KT 스카이라이프, LG헬로비전 초고속 인터넷 단독 요금·사은품·공유기·설치비·제휴카드 할인 비교 시뮬레이터.">
+  <title>SaveMore | 초고속 인터넷 통신 8사 상세 요금 비교</title>
+  <meta name="description" content="KT, LG U+, SK브로드밴드, KT 스카이라이프, LG헬로비전, SKB(알뜰), 딜라이브, HCN 통신 8사 인터넷 단독 요금·사은품·공유기·설치비·제휴카드 할인 비교 시뮬레이터.">
   <style>
     :root {
       --primary: #6D28D9;
@@ -41,7 +41,6 @@
 
     .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    /* Header */
     .site-header {
       position: sticky; top: 0; z-index: 40;
       background: rgba(255, 255, 255, 0.95);
@@ -74,7 +73,6 @@
     .btn-sm { padding: 8px 14px; font-size: 13.5px; border-radius: 10px; }
     .btn-lg { padding: 14px 22px; font-size: 15.5px; }
 
-    /* Hero */
     .page-hero {
       background: linear-gradient(135deg, #FFFFFF 0%, var(--primary-soft) 100%);
       border-bottom: 1px solid var(--border);
@@ -87,25 +85,24 @@
       border-radius: 999px; padding: 5px 12px; margin-bottom: 12px;
     }
     .page-hero h1 { font-size: 30px; line-height: 1.25; letter-spacing: -0.025em; margin-bottom: 10px; }
-    .page-hero p { color: var(--ink-secondary); max-width: 720px; font-size: 15.5px; }
+    .page-hero p { color: var(--ink-secondary); max-width: 740px; font-size: 15.5px; }
 
-    /* Carrier Tabs */
+    /* 4x2 Carrier Tabs */
     .carrier-tabs {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
       margin: 26px 0 18px;
     }
     .carrier-tab {
       background: #FFFFFF; border: 2px solid var(--border); border-radius: 14px;
-      padding: 14px 10px; text-align: center; cursor: pointer;
+      padding: 13px 10px; text-align: center; cursor: pointer;
       transition: all 0.14s ease; box-shadow: var(--shadow-sm);
     }
     .carrier-tab:hover { border-color: var(--primary-light); transform: translateY(-1px); }
     .carrier-tab.is-active { border-color: var(--primary); background: var(--primary-soft); box-shadow: var(--shadow-md); }
     .carrier-tab strong { display: block; font-size: 15px; color: var(--ink); }
-    .carrier-tab span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+    .carrier-tab span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; font-weight: 600; }
     .carrier-tab.is-active strong { color: var(--primary-dark); }
 
-    /* Notice Banner when locked */
     .lock-banner {
       background: var(--primary-soft); border: 1px dashed var(--primary-light);
       border-radius: 14px; padding: 14px 18px; margin-bottom: 20px;
@@ -114,7 +111,6 @@
     }
     .lock-banner.is-hidden { display: none; }
 
-    /* Main Config Layout */
     .config-grid { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
     .steps-col { display: flex; flex-direction: column; gap: 16px; transition: opacity 0.2s ease; }
     .steps-col.is-locked { opacity: 0.45; pointer-events: none; user-select: none; }
@@ -147,6 +143,7 @@
     .option-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .option-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
     .option-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .option-grid.cols-5 { grid-template-columns: repeat(3, 1fr); }
 
     .opt-card {
       border: 2px solid var(--border); background: #FFFFFF; border-radius: 13px;
@@ -165,10 +162,9 @@
     .tip-box {
       margin-top: 12px; padding: 12px 14px; border-radius: 12px;
       background: var(--bg-subtle); border: 1px solid var(--border);
-      font-size: 13px; color: var(--ink-secondary);
+      font-size: 13px; color: var(--ink-secondary); line-height: 1.55;
     }
 
-    /* Sticky Summary */
     .summary-card {
       position: sticky; top: 88px;
       background: linear-gradient(160deg, #5B21B6 0%, #7C3AED 100%);
@@ -191,21 +187,19 @@
     }
     .cta-toast.is-visible { display: block; }
 
-    /* Comparison Table */
     .section-block { margin-top: 40px; }
     .section-block h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
     .section-sub { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
     .table-wrap { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-md); overflow-x: auto; box-shadow: var(--shadow-sm); }
-    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 13.5px; }
-    th, td { padding: 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 13.5px; }
+    th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--border); }
     th { background: var(--bg-subtle); font-weight: 700; color: var(--ink-secondary); white-space: nowrap; }
     tbody tr { cursor: pointer; transition: background 0.12s ease; }
     tbody tr:hover { background: var(--primary-soft); }
     tbody tr.is-active { background: #EDE9FE; }
     tbody tr:last-child td { border-bottom: none; }
-    .td-strong { font-weight: 800; color: var(--primary-dark); }
+    .td-strong { font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
 
-    /* Footer */
     .site-footer {
       background: #111827; color: #D1D5DB; margin-top: 56px; padding: 34px 0; font-size: 13.5px;
     }
@@ -216,14 +210,13 @@
     @media (max-width: 960px) {
       .config-grid { grid-template-columns: 1fr; }
       .summary-card { position: static; }
-      .carrier-tabs { grid-template-columns: repeat(3, 1fr); }
+      .carrier-tabs { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 900px) {
       .nav-links { display: none; }
     }
     @media (max-width: 640px) {
-      .carrier-tabs { grid-template-columns: repeat(2, 1fr); }
-      .option-grid, .option-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+      .option-grid, .option-grid.cols-4, .option-grid.cols-5 { grid-template-columns: repeat(2, 1fr); }
       .option-grid.cols-2 { grid-template-columns: 1fr; }
       .page-hero h1 { font-size: 24px; }
     }
@@ -248,18 +241,14 @@
 
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">통신 5사 인터넷 단독 요금 시뮬레이터</span>
+      <span class="eyebrow">통신 8사 인터넷 단독 요금 시뮬레이터</span>
       <h1>초고속 인터넷 요금 &amp; 사은품 상세 비교</h1>
-      <p>상단 탭이나 하단 비교표 행을 클릭해 통신사를 선택하시면, 속도·Wi-Fi 공유기·설치 시간·제휴카드 할인을 각 버튼의 실시간 금액과 함께 직접 고르실 수 있습니다.</p>
+      <p>KT, LG U+, SK브로드밴드, KT 스카이라이프, LG헬로비전, SKB(알뜰), 딜라이브, HCN까지 총 8개 통신사의 속도·Wi-Fi 공유기·설치 시간·제휴카드 할인을 각 버튼의 실시간 금액과 함께 직접 고르실 수 있습니다.</p>
     </div>
   </section>
 
   <main class="container">
     <div class="carrier-tabs" id="carrierTabs" role="tablist" aria-label="통신사 선택">
-      <button type="button" class="carrier-tab" data-carrier="sk">
-        <strong>SK브로드밴드</strong>
-        <span>단독 최대 17만+</span>
-      </button>
       <button type="button" class="carrier-tab" data-carrier="kt">
         <strong>KT</strong>
         <span>단독 최대 14만+</span>
@@ -268,23 +257,38 @@
         <strong>LG U+</strong>
         <span>단독 최대 23만+</span>
       </button>
+      <button type="button" class="carrier-tab" data-carrier="sk">
+        <strong>SK브로드밴드</strong>
+        <span>단독 최대 17만+</span>
+      </button>
       <button type="button" class="carrier-tab" data-carrier="skylife">
         <strong>KT 스카이라이프</strong>
-        <span>사은품·할인형 선택</span>
+        <span>사은품·할인형</span>
       </button>
       <button type="button" class="carrier-tab" data-carrier="hello">
         <strong>LG헬로비전</strong>
         <span>공유기 기본 무료</span>
       </button>
+      <button type="button" class="carrier-tab" data-carrier="skbsaving">
+        <strong>SKB(알뜰)</strong>
+        <span>100M 8,800원~</span>
+      </button>
+      <button type="button" class="carrier-tab" data-carrier="dlive">
+        <strong>딜라이브</strong>
+        <span>160M 14,300원~</span>
+      </button>
+      <button type="button" class="carrier-tab" data-carrier="hcn">
+        <strong>HCN</strong>
+        <span>100M 21,450원~</span>
+      </button>
     </div>
 
     <div class="lock-banner" id="lockBanner" role="status">
-      <span>먼저 위 통신사 탭 또는 아래 비교표 행을 클릭해 통신사를 선택해 주세요.</span>
+      <span>먼저 위 통신사 탭(8사) 또는 아래 비교표 행을 클릭해 통신사를 선택해 주세요.</span>
     </div>
 
     <div class="config-grid" id="configSection">
       <div class="steps-col is-locked" id="stepsCol">
-        <!-- Step 1: Speed & Price Type -->
         <section class="step-card">
           <div class="step-head">
             <div class="step-title"><span class="step-num">1</span>인터넷 속도 선택</div>
@@ -295,10 +299,9 @@
             <button type="button" class="mode-btn" data-mode="discount">요금할인형 (월 요금 절감)</button>
           </div>
           <div class="option-grid" id="speedGrid"></div>
-          <div class="tip-box" id="carrierTip">통신사를 선택하시면 요금·사은품 특징과 설치 지역 참고 사항이 표시됩니다.</div>
+          <div class="tip-box" id="carrierTip">통신사를 선택하시면 요금·사은품 특징과 설치 가능 지역 참고 사항이 표시됩니다.</div>
         </section>
 
-        <!-- Step 2: Wi-Fi Router -->
         <section class="step-card">
           <div class="step-head">
             <div class="step-title"><span class="step-num">2</span>Wi-Fi 공유기 옵션</div>
@@ -307,7 +310,6 @@
           <div class="option-grid cols-2" id="routerGrid"></div>
         </section>
 
-        <!-- Step 3: Install Time & Card Discount -->
         <section class="step-card">
           <div class="step-head">
             <div class="step-title"><span class="step-num">3</span>설치 시간 &amp; 제휴카드 할인</div>
@@ -331,7 +333,6 @@
         </section>
       </div>
 
-      <!-- Sticky Summary -->
       <aside class="summary-card" aria-live="polite">
         <div class="sum-kicker" id="sumCarrier">통신사를 선택하세요</div>
         <div class="sum-title" id="sumPlan">인터넷 단독 구성</div>
@@ -346,40 +347,30 @@
         </div>
         <a href="index.html#consult" class="btn btn-white btn-lg" id="consultCta" style="width:100%;">이 조건으로 상담 신청하기 →</a>
         <div class="cta-toast" id="ctaToast" role="status"></div>
-        <p class="sum-note">※ 3년 약정 · VAT 포함 공개 기준 참고치이며, 실제 월 요금·설치비·사은품은 지역과 시기별 정책에 따라 달라질 수 있습니다.</p>
+        <p class="sum-note">※ 3년 약정 · VAT 포함 공개 기준 참고치이며, 실제 월 요금·설치비·사은품·설치 가능 지역은 상담 시 최종 확인됩니다.</p>
       </aside>
     </div>
 
-    <!-- Clickable 5-Carrier Comparison Table -->
     <section class="section-block">
-      <h2>통신 5사 인터넷 단독 요금 한눈에 비교</h2>
+      <h2>통신 8사 인터넷 단독 요금 한눈에 비교</h2>
       <p class="section-sub">표를 클릭하면 해당 통신사가 즉시 선택되고 위 계산기가 열립니다. (3년 약정 · VAT 포함 기준)</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>통신사</th>
-              <th>100M</th>
+              <th>기본 진입가</th>
               <th>500M</th>
               <th>1G</th>
               <th>Wi-Fi 공유기</th>
-              <th>단독 사은품 기준</th>
+              <th>단독 사은품</th>
               <th>평일 설치비</th>
             </tr>
           </thead>
           <tbody id="compareBody">
-            <tr data-carrier="sk">
-              <td class="td-strong">SK브로드밴드</td>
-              <td>22,000원</td>
-              <td>33,000원</td>
-              <td>38,500원</td>
-              <td>기본 1,100원</td>
-              <td>11~17만 원+</td>
-              <td>36,300원</td>
-            </tr>
             <tr data-carrier="kt">
               <td class="td-strong">KT</td>
-              <td>22,000원</td>
+              <td>100M 22,000원</td>
               <td>33,000원</td>
               <td>38,500원</td>
               <td>1G 무료 / 외 1,100원</td>
@@ -388,16 +379,25 @@
             </tr>
             <tr data-carrier="lg">
               <td class="td-strong">LG U+</td>
-              <td>22,000원</td>
+              <td>100M 22,000원</td>
               <td>33,000원</td>
               <td>38,500원</td>
               <td>와이파이6 기본 무료</td>
               <td>20~23만 원+</td>
               <td>36,300원</td>
             </tr>
+            <tr data-carrier="sk">
+              <td class="td-strong">SK브로드밴드</td>
+              <td>100M 22,000원</td>
+              <td>33,000원</td>
+              <td>38,500원</td>
+              <td>기본 1,100원</td>
+              <td>11~17만 원+</td>
+              <td>36,300원</td>
+            </tr>
             <tr data-carrier="skylife">
               <td class="td-strong">KT 스카이라이프</td>
-              <td>22,000원*</td>
+              <td>100M 22,000원*</td>
               <td>29,700원*</td>
               <td>35,200원*</td>
               <td>200M+ 무료 / 100M 1,100원</td>
@@ -406,17 +406,47 @@
             </tr>
             <tr data-carrier="hello">
               <td class="td-strong">LG헬로비전</td>
-              <td>21,890원</td>
+              <td>100M 21,890원</td>
               <td>31,460원</td>
               <td>33,000원</td>
               <td>기본 무료</td>
               <td>13~20만 원</td>
               <td>36,300원</td>
             </tr>
+            <tr data-carrier="skbsaving">
+              <td class="td-strong">SKB(알뜰)</td>
+              <td>100M 8,800원**</td>
+              <td>16,500원**</td>
+              <td>22,000원**</td>
+              <td>100M 2,200 / 500M+ 1,100원</td>
+              <td>상담 확인</td>
+              <td>34,100원**</td>
+            </tr>
+            <tr data-carrier="dlive">
+              <td class="td-strong">딜라이브</td>
+              <td>160M 14,300원</td>
+              <td>19,800~20,900원</td>
+              <td>23,100~24,200원</td>
+              <td>Wi-Fi 5/6 무료</td>
+              <td>4~13만 원</td>
+              <td>38,500원</td>
+            </tr>
+            <tr data-carrier="hcn">
+              <td class="td-strong">HCN</td>
+              <td>100M 21,450원</td>
+              <td>미지원(100M·1G)</td>
+              <td>29,700원</td>
+              <td>상담 확인 (0원 기준)</td>
+              <td>18만 원 (100M)</td>
+              <td>33,000원</td>
+            </tr>
           </tbody>
         </table>
       </div>
-      <p style="font-size:12.5px; color:var(--muted); margin-top:8px;">* KT 스카이라이프 표기 금액은 사은품형 기본료 기준이며, 200M 속도(24,200원) 및 요금할인형(100M 16,500원~)은 상단에서 직접 전환해 비교하실 수 있습니다.</p>
+      <p style="font-size:12.5px; color:var(--muted); margin-top:8px;">
+        * KT 스카이라이프는 사은품형 기본료 기준이며, 상단에서 요금할인형(100M 16,500원~)과 200M 속도를 직접 전환할 수 있습니다.<br>
+        ** SKB(알뜰) 금액은 상단 상품 표시가 기준이며, 단독 설치비·사은품 및 설치 가능 권역은 상담 시 최종 확인이 필요합니다.
+      </p>
     </section>
   </main>
 
@@ -444,23 +474,6 @@
       "use strict";
 
       var CARRIERS = {
-        sk: {
-          name: "SK브로드밴드",
-          speeds: [
-            { id: "100", label: "100M", desc: "1~2인 가구 · 웹 서핑" },
-            { id: "500", label: "500M", desc: "가정 표준 · 인기" },
-            { id: "1000", label: "1G", desc: "대용량 작업 · 고속" }
-          ],
-          solo: { "100": 22000, "500": 33000, "1000": 38500 },
-          gift: { "100": 110000, "500": 170000, "1000": 170000 },
-          routers: [
-            { id: "none", label: "임대 안 함", desc: "개인 공유기 보유", fee: function () { return 0; } },
-            { id: "basic", label: "기본 와이파이 공유기", desc: "월 1,100원 임대", fee: function () { return 1100; } },
-            { id: "extender", label: "증폭기 포함", desc: "넓은 평형 추천", fee: function () { return 1650; } }
-          ],
-          install: { weekday: 36300, weekend: 45375 },
-          tip: "3년 약정 기준 통신 3사 동일 기본요금이며, 500M·1G 단독 사은품은 최대 17만 원+ 범위로 안내됩니다."
-        },
         kt: {
           name: "KT",
           speeds: [
@@ -493,6 +506,23 @@
           ],
           install: { weekday: 36300, weekend: 45375 },
           tip: "인터넷 단독 가입 시에도 최대 23만 원+ 사은품 범위와 와이파이6 공유기 기본 무료 제공 혜택이 강점입니다."
+        },
+        sk: {
+          name: "SK브로드밴드",
+          speeds: [
+            { id: "100", label: "100M", desc: "1~2인 가구 · 웹 서핑" },
+            { id: "500", label: "500M", desc: "가정 표준 · 인기" },
+            { id: "1000", label: "1G", desc: "대용량 작업 · 고속" }
+          ],
+          solo: { "100": 22000, "500": 33000, "1000": 38500 },
+          gift: { "100": 110000, "500": 170000, "1000": 170000 },
+          routers: [
+            { id: "none", label: "임대 안 함", desc: "개인 공유기 보유", fee: function () { return 0; } },
+            { id: "basic", label: "기본 와이파이 공유기", desc: "월 1,100원 임대", fee: function () { return 1100; } },
+            { id: "extender", label: "증폭기 포함", desc: "넓은 평형 추천", fee: function () { return 1650; } }
+          ],
+          install: { weekday: 36300, weekend: 45375 },
+          tip: "3년 약정 기준 통신 3사 동일 기본요금이며, 500M·1G 단독 사은품은 최대 17만 원+ 범위로 안내됩니다."
         },
         skylife: {
           name: "KT 스카이라이프",
@@ -527,6 +557,56 @@
           ],
           install: { weekday: 36300, weekend: 36300 },
           tip: "지역 케이블 기반 알뜰 인터넷으로 기본 공유기가 무료입니다. 서울 양천·은평, 경기 김포·부천·의정부 등 설치 가능 지역 확인이 필요합니다."
+        },
+        skbsaving: {
+          name: "SKB(알뜰)",
+          speeds: [
+            { id: "100", label: "100M", desc: "1~2인 가성비" },
+            { id: "500", label: "500M", desc: "가정 표준 · 인기" },
+            { id: "1000", label: "1G", desc: "고속·대용량" }
+          ],
+          solo: { "100": 8800, "500": 16500, "1000": 22000 },
+          gift: { "100": 0, "500": 0, "1000": 0 },
+          giftLabel: "상담 확인",
+          routers: [
+            { id: "basic", label: "Wi-Fi 공유기 임대", desc: "100M 2,200 / 500M+ 1,100원", fee: function (sp) { return sp === "100" ? 2200 : 1100; } },
+            { id: "none", label: "임대 안 함", desc: "개인 공유기 보유", fee: function () { return 0; } }
+          ],
+          install: { weekday: 34100, weekend: 40920 },
+          tip: "서울(강서·광진·성동·노원·도봉·강북·동대문·서대문·종로·중구), 인천, 경기 남부(용인·수원·평택·화성·안양·안산 등), 세종·천안·아산, 대구·부산·전북 등 한정 권역에서 설치 가능합니다. 단독 사은품 및 정확한 설치비는 상담 시 확인해 드립니다."
+        },
+        dlive: {
+          name: "딜라이브",
+          speeds: [
+            { id: "100", label: "100M (LG망)", desc: "1~2인 가구" },
+            { id: "160", label: "160M (자체망)", desc: "실속 최저가" },
+            { id: "320", label: "320M (자체망)", desc: "2~3인 가성비" },
+            { id: "500", label: "500M (자체망)", desc: "3~4인 표준" },
+            { id: "1000", label: "1G (자체망)", desc: "고속·대용량" }
+          ],
+          solo: { "100": 17600, "160": 14300, "320": 18700, "500": 20900, "1000": 23100 },
+          gift: { "100": 50000, "160": 40000, "320": 80000, "500": 100000, "1000": 130000 },
+          routers: [
+            { id: "wifi5", label: "Wi-Fi 5 기본형", desc: "3년 약정 무료", fee: function () { return 0; } },
+            { id: "wifi6", label: "Wi-Fi 6 공유기", desc: "320M 이상 무료 제공", fee: function () { return 0; } }
+          ],
+          install: { weekday: 38500, weekend: 44000 },
+          tip: "LG망(100M 17,600원 · 500M 19,800원 · 1G 24,200원)과 자체망(160M~1G)을 모두 제공합니다. 서울 15개 구(노원·성북·중랑·마포·강동·송파·강남·구로·금천 등)와 경기 14개 시·군(고양·파주·의정부·남양주·구리·하남 등) 설치 가능 지역을 확인하세요."
+        },
+        hcn: {
+          name: "HCN",
+          speeds: [
+            { id: "100", label: "100M", desc: "3년 약정 (4년 16,500원)" },
+            { id: "1000", label: "1G", desc: "3년 약정 (4년 23,100원)" }
+          ],
+          solo: { "100": 21450, "1000": 29700 },
+          gift: { "100": 180000, "1000": 0 },
+          giftLabelBySpeed: { "100": "약 18만 원", "1000": "상담 확인" },
+          routers: [
+            { id: "basic", label: "공유기 상담 확인", desc: "기본 임대료 0원 기준", fee: function () { return 0; } }
+          ],
+          install: { weekday: 33000, weekend: 33000 },
+          tip: "4년 약정 선택 시 100M 16,500원, 1G 23,100원으로 더 낮출 수 있습니다. 설치 가능 권역은 서울(서초·동작·관악), 충북(청주·보은·영동·옥천·청원), 경북(구미·김천·상주·칠곡·성주·고령·군위·포항·울진·영덕·울릉), 대구(북구), 부산(동래·연제)입니다."
         }
       };
 
@@ -583,35 +663,44 @@
         return c.solo[state.speed] || 0;
       }
 
-      function getGift(c) {
-        if (c.hasModes && state.mode === "discount") return 0;
-        return c.gift[state.speed] || 0;
+      function getGiftInfo(c, sp) {
+        if (c.hasModes && state.mode === "discount") return { amt: 0, text: "요금할인형 (없음)" };
+        if (c.giftLabelBySpeed && c.giftLabelBySpeed[sp]) {
+          return { amt: c.gift[sp] || 0, text: c.giftLabelBySpeed[sp] };
+        }
+        if (c.giftLabel) {
+          return { amt: 0, text: c.giftLabel };
+        }
+        var g = c.gift[sp] || 0;
+        return { amt: g, text: g > 0 ? "약 " + Math.round(g / 10000) + "만 원+" : "상담 확인" };
       }
 
       function renderAll() {
         if (!state.carrier) return;
         var c = CARRIERS[state.carrier];
 
-        // Mode toggle for Skylife
         var modeToggle = document.getElementById("skylifeModeToggle");
         modeToggle.classList.toggle("is-hidden", !c.hasModes);
         modeToggle.querySelectorAll(".mode-btn").forEach(function (b) {
           b.classList.toggle("is-active", b.getAttribute("data-mode") === state.mode);
         });
 
-        // Step 1: Speeds
         var speedGrid = document.getElementById("speedGrid");
-        speedGrid.className = "option-grid" + (c.speeds.length === 4 ? " cols-4" : "");
+        if (c.speeds.length === 4) speedGrid.className = "option-grid cols-4";
+        else if (c.speeds.length === 2) speedGrid.className = "option-grid cols-2";
+        else if (c.speeds.length === 5) speedGrid.className = "option-grid cols-5";
+        else speedGrid.className = "option-grid";
+
         speedGrid.innerHTML = c.speeds.map(function (s) {
           var fee = (c.hasModes && state.mode === "discount") ? c.discountSolo[s.id] : c.solo[s.id];
-          var g = (c.hasModes && state.mode === "discount") ? 0 : c.gift[s.id];
+          var gi = getGiftInfo(c, s.id);
           var active = s.id === state.speed;
           return (
             '<button type="button" class="opt-card' + (active ? " is-active" : "") + '" data-speed="' + s.id + '">' +
               '<strong>' + s.label + '</strong>' +
               '<span>' + s.desc + '</span>' +
               '<em>월 ' + fmt(fee) + '원</em>' +
-              '<small>' + (g > 0 ? "사은품 약 " + Math.round(g / 10000) + "만+" : "요금할인형") + '</small>' +
+              '<small>' + gi.text + '</small>' +
             '</button>'
           );
         }).join("");
@@ -624,7 +713,6 @@
 
         document.getElementById("carrierTip").textContent = c.tip;
 
-        // Step 2: Routers
         var routerGrid = document.getElementById("routerGrid");
         routerGrid.innerHTML = c.routers.map(function (r) {
           var fee = r.fee(state.speed);
@@ -644,7 +732,6 @@
           });
         });
 
-        // Step 3: Install time
         var installGrid = document.getElementById("installGrid");
         installGrid.innerHTML =
           '<button type="button" class="opt-card' + (state.installTime === "weekday" ? " is-active" : "") + '" data-install="weekday">' +
@@ -664,17 +751,16 @@
           });
         });
 
-        // Summary
         var base = getBasePrice(c);
         var routerObj = c.routers.find(function (r) { return r.id === state.routerId; }) || c.routers[0];
         var routerFee = routerObj.fee(state.speed);
         var monthly = Math.max(0, base + routerFee - state.cardDiscount);
-        var gift = getGift(c);
+        var gi = getGiftInfo(c, state.speed);
         var installFee = state.installTime === "weekend" ? c.install.weekend : c.install.weekday;
         var installLabel = state.installTime === "weekend" ? "주말·야간 (" + fmt(installFee) + "원)" : "평일 주간 (" + fmt(installFee) + "원)";
         var planLabel = c.hasModes ? (state.mode === "discount" ? "요금할인형" : "사은품형") : "인터넷 단독";
         var cardLabel = state.cardDiscount > 0 ? "-" + fmt(state.cardDiscount) + "원/월" : "미적용";
-        var total36 = (monthly * 36) + installFee - gift;
+        var total36 = (monthly * 36) + installFee - gi.amt;
 
         document.getElementById("sumCarrier").textContent = c.name + " · " + planLabel;
         document.getElementById("sumPlan").textContent = "초고속 인터넷 " + spLabel(state.speed);
@@ -682,7 +768,7 @@
         document.getElementById("sumBase").textContent = fmt(base) + "원";
         document.getElementById("sumRouter").textContent = routerFee === 0 ? "0원 (" + routerObj.label + ")" : "+" + fmt(routerFee) + "원";
         document.getElementById("sumCard").textContent = cardLabel;
-        document.getElementById("sumGift").textContent = gift > 0 ? "약 " + Math.round(gift / 10000) + "만 원+" : "요금할인형 (없음)";
+        document.getElementById("sumGift").textContent = gi.text;
         document.getElementById("sumInstall").textContent = fmt(installFee) + "원";
         document.getElementById("sum36").textContent = fmt(total36) + "원";
 
@@ -694,12 +780,11 @@
           install: installLabel,
           card: cardLabel,
           monthly: String(monthly),
-          gift: gift > 0 ? Math.round(gift / 10000) + "만 원+" : "요금할인형"
+          gift: gi.text
         });
         document.getElementById("consultCta").href = "index.html?" + params.toString() + "#consult";
       }
 
-      // Bind static controls
       document.querySelectorAll(".carrier-tab").forEach(function (tab) {
         tab.addEventListener("click", function () {
           selectCarrier(tab.getAttribute("data-carrier"), false);
@@ -736,7 +821,6 @@
         }
       });
 
-      // Handle ?carrier=... deep link (bare load keeps Steps 1-3 locked)
       try {
         var qs = new URLSearchParams(window.location.search);
         var qc = qs.get("carrier");
